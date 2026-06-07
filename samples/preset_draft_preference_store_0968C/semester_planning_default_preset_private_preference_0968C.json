@@ -1,0 +1,11 @@
+{
+  "fixture_id": "semester_planning_default_preset_private_preference_0968C",
+  "owner_scope": "teacher_private",
+  "teacher_role": "ordinary_teacher",
+  "template_domain": "semester_planning",
+  "template_scheme_id": "default_semester_planning_scheme_v0_candidate",
+  "preference_status": "draft_preference_candidate",
+  "source_confirmation_id": "synthetic_semester_planning_confirmation_candidate",
+  "ttl_policy": "one_semester",
+  "expected_allowed": true
+}

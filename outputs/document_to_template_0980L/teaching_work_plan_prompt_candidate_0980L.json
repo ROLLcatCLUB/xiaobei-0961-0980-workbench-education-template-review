@@ -1,0 +1,39 @@
+{
+  "prompt_candidate_id": "teaching_work_plan_prompt_candidate_0980L",
+  "skill_id": "document_to_template_candidate",
+  "candidate_status": "draft_prompt_candidate",
+  "teacher_review_status": "pending_review",
+  "template_type": "teaching_work_plan",
+  "source_candidate_ref": "outputs/document_to_template_0980L/teaching_work_plan_template_candidate_0980L.json",
+  "prompt_skeleton": [
+    "请根据以下信息生成一份{school_year}{semester}{grade_subject}教学工作计划。",
+    "基础信息：",
+    "- 学年：{school_year}",
+    "- 学期：{semester}",
+    "- 年级学科：{grade_subject}",
+    "- 每周课时：{weekly_lessons}",
+    "- 活动周/特殊安排：{calendar_constraints}",
+    "- 教材目录或单元列表：{unit_content_table}",
+    "请生成以下部分：",
+    "1. 教学理念与目标：教学理念、知识与技能、过程与方法、情感态度与价值观。",
+    "2. 教学重难点：教学重点、教学难点。",
+    "3. 学情分析。",
+    "4. 教学措施。",
+    "5. 教学内容总表：单元、主题、主要内容。",
+    "6. 教学进度表：周次、日期、单元、教学内容、课时、备注。",
+    "要求：不虚构真实校历；活动周和节假日必须进入备注或避让说明；教材目录缺失时只生成候选并标注待复核；确认前只作为预览。"
+  ],
+  "guardrails": [
+    "Do not claim the plan is final before teacher confirmation.",
+    "Do not invent a school calendar.",
+    "Do not treat optional textbook catalog as a hard blocker.",
+    "Do not route lesson-reference spillover into the teaching work plan without teacher review.",
+    "Do not write a registry or template store."
+  ],
+  "write_allowed": false,
+  "requires_teacher_confirmation": true,
+  "registry_write_allowed": false,
+  "active_template_created": false,
+  "provider_called": false,
+  "provider_context_injection": false
+}

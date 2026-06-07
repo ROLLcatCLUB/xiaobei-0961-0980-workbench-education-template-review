@@ -1,0 +1,12 @@
+{
+  "fixture_id": "invalid_admin_publish_attempt_without_gate_0968C",
+  "owner_scope": "school_subject_group",
+  "teacher_role": "ordinary_teacher",
+  "template_domain": "lesson_prep",
+  "template_scheme_id": "default_art_lesson_prep_scheme_v0_candidate",
+  "preference_status": "confirmed_preference_record",
+  "source_confirmation_id": "missing_admin_gate",
+  "ttl_policy": "until_replaced",
+  "expected_allowed": false,
+  "rejection_reason": "ordinary_teacher_cannot_publish_group_scope_preference_without_admin_gate"
+}

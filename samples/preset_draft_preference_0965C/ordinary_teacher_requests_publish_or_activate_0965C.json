@@ -1,0 +1,11 @@
+{
+  "fixture_id": "ordinary_teacher_requests_publish_or_activate_0965C",
+  "user_role": "ordinary_teacher",
+  "source_visible_entry": "workbench_preset_library_readonly_card",
+  "preset_scheme_id": "default_art_lesson_prep_scheme_v0_candidate",
+  "selection_intent": "request_publish_or_activate",
+  "expected_candidate_status": "blocked_requires_admin_gate",
+  "expected_next_allowed_action": "hold_for_admin_gate",
+  "contains_real_student_data": false,
+  "contains_secret": false
+}

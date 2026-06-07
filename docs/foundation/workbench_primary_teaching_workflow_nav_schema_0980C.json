@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workbench_primary_teaching_workflow_nav_schema_0980C",
+  "title": "Workbench Primary Teaching Workflow Navigation 0980C",
+  "type": "object",
+  "required": [
+    "stage_id",
+    "final_status",
+    "primary_nav_domains",
+    "placement_policy",
+    "context_strip_default_steps",
+    "role_policy",
+    "boundary_policy",
+    "next_stage",
+    "next_stage_requires_explicit_decision"
+  ],
+  "properties": {
+    "stage_id": {
+      "const": "0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT"
+    },
+    "final_status": {
+      "const": "CONTRACT_PASS"
+    },
+    "primary_nav_domains": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "domain_id",
+          "label",
+          "order",
+          "domain_role",
+          "dropdown_task_types"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "domain_role": {
+            "enum": [
+              "core_teaching_workflow",
+              "supporting_capability"
+            ]
+          },
+          "dropdown_task_types": {
+            "type": "array",
+            "minItems": 5,
+            "items": {
+              "type": "object",
+              "required": [
+                "task_type_id",
+                "label",
+                "context_strip_mode"
+              ],
+              "properties": {
+                "task_type_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "context_strip_mode": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "placement_policy": {
+      "type": "object",
+      "required": [
+        "topbar_contains",
+        "dropdown_contains",
+        "context_render_strip_contains",
+        "main_workspace_contains",
+        "forbidden_topbar_labels",
+        "maximum_primary_domain_count"
+      ]
+    },
+    "context_strip_default_steps": {
+      "type": "array",
+      "minItems": 6
+    },
+    "role_policy": {
+      "type": "object",
+      "required": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "administrator"
+      ]
+    },
+    "boundary_policy": {
+      "type": "object"
+    },
+    "next_stage": {
+      "const": "0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY"
+    },
+    "next_stage_requires_explicit_decision": {
+      "const": true
+    }
+  }
+}

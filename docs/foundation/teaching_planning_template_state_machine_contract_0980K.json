@@ -1,0 +1,243 @@
+{
+  "stage_id": "0980K_TEACHING_PLANNING_TEMPLATE_STATE_MACHINE_CONTRACT",
+  "stage_code": "0980K",
+  "line": "workbench_teaching_planning_template",
+  "created_at": "2026-06-07T14:10:00+08:00",
+  "final_status": "CONTRACT_PASS",
+  "scope": "template_state_machine_contract_only",
+  "source_ui_stage": "0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY",
+  "template_id": "teaching_planning_semester_plan_v0",
+  "template_label": "教学规划 / 学期规划",
+  "stage_sequence": [
+    {
+      "stage_key": "planning_type",
+      "label": "规划类型",
+      "initial_status": "done",
+      "display_hint": "学期规划"
+    },
+    {
+      "stage_key": "basic_info",
+      "label": "基础信息",
+      "initial_status": "current",
+      "display_hint": "待补充"
+    },
+    {
+      "stage_key": "schedule_preview",
+      "label": "课务日程",
+      "initial_status": "pending",
+      "display_hint": "待生成"
+    },
+    {
+      "stage_key": "conflict_check",
+      "label": "冲突检查",
+      "initial_status": "pending",
+      "display_hint": "待处理"
+    },
+    {
+      "stage_key": "work_plan",
+      "label": "工作计划",
+      "initial_status": "pending",
+      "display_hint": "待预览"
+    },
+    {
+      "stage_key": "auto_scheduling",
+      "label": "自动排课",
+      "initial_status": "pending",
+      "display_hint": "待接入"
+    }
+  ],
+  "fields": [
+    {
+      "field_key": "semester",
+      "label": "学期",
+      "required": true,
+      "input_type": "text",
+      "empty_state": "missing_required",
+      "filled_state": "filled_required"
+    },
+    {
+      "field_key": "grade_subject",
+      "label": "年级学科",
+      "required": true,
+      "input_type": "text",
+      "empty_state": "missing_required",
+      "filled_state": "filled_required"
+    },
+    {
+      "field_key": "weekly_lessons",
+      "label": "每周课时",
+      "required": true,
+      "input_type": "text",
+      "empty_state": "missing_required",
+      "filled_state": "filled_required"
+    },
+    {
+      "field_key": "activity_weeks",
+      "label": "活动周",
+      "required": true,
+      "input_type": "text",
+      "empty_state": "missing_required",
+      "filled_state": "filled_required"
+    },
+    {
+      "field_key": "textbook_catalog",
+      "label": "教材目录",
+      "required": false,
+      "input_type": "file_or_knowledge_base_link",
+      "empty_state": "optional_unlinked",
+      "filled_state": "optional_uploaded_or_linked",
+      "knowledge_base_link_allowed_later": true
+    }
+  ],
+  "readiness_rule": {
+    "required_field_count": 4,
+    "readiness_badge_format": "X/4",
+    "optional_fields_excluded_from_required_count": true,
+    "missing_required_action_label": "待补充",
+    "ready_action_label": "生成课务安排"
+  },
+  "visual_state_rules": {
+    "missing_required": {
+      "border_tone": "orange",
+      "dot_tone": "orange",
+      "text_label_required": false
+    },
+    "filled_required": {
+      "border_tone": "green",
+      "dot_tone": "green",
+      "text_label_required": false
+    },
+    "optional_unlinked": {
+      "border_tone": "neutral_dashed",
+      "dot_tone": "neutral",
+      "text_label_required": false
+    },
+    "agent_thinking_preview": {
+      "visible_by_default": false,
+      "pulse_tone": "orange",
+      "streaming_placeholder_allowed": true
+    }
+  },
+  "demo_states": [
+    {
+      "state_key": "empty",
+      "label": "未填",
+      "readiness": "0/4",
+      "allowed_next_action": "ask_missing_required_fields"
+    },
+    {
+      "state_key": "filled",
+      "label": "已填",
+      "readiness": "4/4",
+      "allowed_next_action": "generate_readonly_schedule_preview"
+    },
+    {
+      "state_key": "preview",
+      "label": "预览",
+      "allowed_next_action": "teacher_review_or_revision"
+    },
+    {
+      "state_key": "review",
+      "label": "待确认",
+      "allowed_next_action": "teacher_confirm_or_revise"
+    }
+  ],
+  "output_sections": [
+    {
+      "section_key": "teaching_work_plan",
+      "label": "教学工作计划",
+      "rank": 1,
+      "owner_stage": "work_plan",
+      "belongs_to_template": true,
+      "teacher_confirmation_required": true
+    },
+    {
+      "section_key": "schedule_table",
+      "label": "课务日程表",
+      "rank": 2,
+      "owner_stage": "schedule_preview",
+      "belongs_to_template": true,
+      "teacher_confirmation_required": true
+    },
+    {
+      "section_key": "unit_lesson_allocation",
+      "label": "单元课时分配",
+      "rank": 3,
+      "owner_stage": "schedule_preview",
+      "belongs_to_template": true,
+      "teacher_confirmation_required": true
+    },
+    {
+      "section_key": "calendar_activity_weeks",
+      "label": "校历与活动周",
+      "rank": 4,
+      "owner_stage": "conflict_check",
+      "belongs_to_template": true,
+      "teacher_confirmation_required": true
+    }
+  ],
+  "excluded_output_sections": [
+    {
+      "label": "教师阅读版",
+      "reason": "Not a teaching planning output section; remove from this template."
+    },
+    {
+      "label": "材料清单",
+      "reason": "Belongs to lesson design or resource preparation, not the teaching planning template."
+    },
+    {
+      "label": "评价建议表",
+      "reason": "Belongs to lesson design/evaluation reflection, not the teaching planning template."
+    }
+  ],
+  "agent_allowed_actions": [
+    "ask_missing_required_fields",
+    "mark_optional_textbook_catalog_as_deferred",
+    "recommend_textbook_catalog_upload",
+    "recommend_knowledge_base_link_later",
+    "generate_readonly_schedule_preview",
+    "show_agent_thinking_preview_when_running",
+    "ask_teacher_to_confirm_preview"
+  ],
+  "agent_forbidden_actions": [
+    "formal_output_without_teacher_confirmation",
+    "real_schedule_write",
+    "database_write",
+    "registry_write",
+    "memory_store_write",
+    "provider_call",
+    "provider_context_injection",
+    "auto_scheduling_execution",
+    "endpoint_creation",
+    "feishu_read_writeback",
+    "student_data_read",
+    "env_secret_read",
+    "scoring_export_deploy"
+  ],
+  "ui_evidence": {
+    "workbench_entry": "frontend/workbench/index.html",
+    "focus_workspace": "frontend/workbench/workbench_focus_workspace_v1.js",
+    "semester_planning_module": "frontend/workbench/workbench_semester_schedule_planning_v1.js",
+    "readiness_badge_present": true,
+    "textbook_catalog_optional_present": true,
+    "demo_states_present": true,
+    "output_sections_render_as_cards": true,
+    "agent_thinking_preview_hidden_by_default": true
+  },
+  "implementation_boundary": {
+    "contract_only": true,
+    "frontend_runtime_modified_in_0980K": false,
+    "backend_modified": false,
+    "provider_called": false,
+    "provider_context_injection": false,
+    "memory_read": false,
+    "memory_write": false,
+    "registry_written": false,
+    "database_written": false,
+    "endpoint_created": false,
+    "formal_export_created": false,
+    "real_schedule_written": false
+  },
+  "next_stage": "0980L_TEACHING_PLANNING_AGENT_STATE_MACHINE_READONLY_BINDING_GATE",
+  "next_stage_requires_explicit_decision": true
+}

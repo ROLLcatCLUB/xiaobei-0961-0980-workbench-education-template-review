@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-06-07T10:20:01.184330+08:00",
+  "stages": {
+    "0979B": {
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979B_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_PATCH_CANDIDATE_CONTRACT_20260607_102001",
+      "zip": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979B_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_PATCH_CANDIDATE_CONTRACT_20260607_102001\\0979b_template_preference_workbench_visible_ui_placement_repair_patch_candidate_contract_0979B_review_package.zip",
+      "sha256": "8ac900221045ae77e94315f23914e67b0f7da2a54dc29c5db52fa28b9ae4c204",
+      "entries": 9,
+      "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_template_preference_workbench_visible_ui_placement_repair_patch_candidate_contract_0979B.py"
+    },
+    "0979C": {
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979C_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_PATCH_CANDIDATE_APPLY_20260607_102001",
+      "zip": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979C_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_PATCH_CANDIDATE_APPLY_20260607_102001\\0979c_template_preference_workbench_visible_ui_placement_repair_patch_candidate_apply_0979C_review_package.zip",
+      "sha256": "c03ead76ab7918c51e085a67682b5be886b9472c8e36363e4d8abeb76b6610eb",
+      "entries": 10,
+      "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_template_preference_workbench_visible_ui_placement_repair_patch_candidate_apply_0979C.py"
+    },
+    "0979D": {
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979D_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_REAL_APPLY_20260607_102001",
+      "zip": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979D_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_REAL_APPLY_20260607_102001\\0979d_template_preference_workbench_visible_ui_placement_repair_real_apply_0979D_review_package.zip",
+      "sha256": "3597bd7753992090a31cf0eabd27b98ed9b48030916204dc9f6233ca387f10da",
+      "entries": 10,
+      "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_template_preference_workbench_visible_ui_placement_repair_real_apply_0979D.py"
+    },
+    "0979E": {
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979E_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_BROWSER_SMOKE_20260607_102001",
+      "zip": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979E_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_BROWSER_SMOKE_20260607_102001\\0979e_template_preference_workbench_visible_ui_placement_repair_browser_smoke_0979E_review_package.zip",
+      "sha256": "0dd3038d745db105d7fb9d22e7e25dd93ed18179a87993ac5b67a999e1c5d355",
+      "entries": 11,
+      "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_template_preference_workbench_visible_ui_placement_repair_browser_smoke_0979E.py"
+    },
+    "0979F": {
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979F_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_V0_SEAL_20260607_102001",
+      "zip": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0979F_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_V0_SEAL_20260607_102001\\0979f_template_preference_workbench_visible_ui_placement_repair_v0_seal_0979F_review_package.zip",
+      "sha256": "fa4d6698e999550761497539014ec3755f5950c7bb7b83c1c87e7ea54337be25",
+      "entries": 12,
+      "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_template_preference_workbench_visible_ui_placement_repair_v0_seal_0979F.py"
+    }
+  },
+  "final_status": "0979F_SEALED",
+  "next_stage": "0980A_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_INTERACTION_ENABLEMENT_SCOPE_CONTRACT",
+  "next_stage_requires_explicit_decision": true
+}

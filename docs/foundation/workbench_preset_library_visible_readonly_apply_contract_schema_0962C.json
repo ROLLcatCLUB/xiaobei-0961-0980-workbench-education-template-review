@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workbench_preset_library_visible_readonly_apply_contract_schema_0962C",
+  "title": "Workbench Preset Library Visible Readonly Apply Contract Schema 0962C",
+  "type": "object",
+  "required": [
+    "target_file",
+    "mount_anchor",
+    "component_data_card",
+    "allowed_patch_type",
+    "readonly_actions",
+    "forbidden_actions",
+    "ordinary_teacher_capability",
+    "agent_xiaobei_capability",
+    "rollback_plan",
+    "requires_explicit_decision",
+    "index_html_modified",
+    "frontend_runtime_modified",
+    "route_created",
+    "import_created",
+    "backend_endpoint_created",
+    "provider_called",
+    "memory_store_written",
+    "registry_store_written"
+  ],
+  "properties": {
+    "target_file": {
+      "const": "frontend/workbench/index.html"
+    },
+    "mount_anchor": {
+      "type": "string"
+    },
+    "component_data_card": {
+      "const": "presetLibraryReadonly"
+    },
+    "allowed_patch_type": {
+      "enum": [
+        "single_readonly_component_card_candidate"
+      ]
+    },
+    "readonly_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ordinary_teacher_capability": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agent_xiaobei_capability": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rollback_plan": {
+      "type": "string"
+    },
+    "requires_explicit_decision": {
+      "const": true
+    },
+    "index_html_modified": {
+      "const": false
+    },
+    "frontend_runtime_modified": {
+      "const": false
+    },
+    "route_created": {
+      "const": false
+    },
+    "import_created": {
+      "const": false
+    },
+    "backend_endpoint_created": {
+      "const": false
+    },
+    "provider_called": {
+      "const": false
+    },
+    "memory_store_written": {
+      "const": false
+    },
+    "registry_store_written": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

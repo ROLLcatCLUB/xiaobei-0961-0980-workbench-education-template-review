@@ -1,0 +1,11 @@
+{
+  "fixture_id": "ordinary_teacher_confirms_publish_or_activate_0966C",
+  "source_selection_id": "selection_ordinary_teacher_requests_publish_or_activate",
+  "user_role": "ordinary_teacher",
+  "confirmation_intent": "request_publish_or_activate",
+  "expected_confirmation_status": "blocked_requires_admin_gate",
+  "expected_next_allowed_action": "hold_for_admin_gate",
+  "write_allowed_next": false,
+  "contains_real_student_data": false,
+  "contains_secret": false
+}

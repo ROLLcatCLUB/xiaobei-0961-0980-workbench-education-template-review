@@ -1,0 +1,7 @@
+# 0978E_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_ROLLBACK_OR_REPAIR_DECISION
+
+Status: `REPAIR_RECOMMENDED`. Browser/product review for the template preference Workbench UI apply.
+
+Caveat: `screenshot_captured_but_template_preference_panel_not_visible_in_first_viewport`.
+
+Next: `0978F_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_V0_SEAL`

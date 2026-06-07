@@ -1,0 +1,10 @@
+{
+  "stage_id": "0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT",
+  "external_report_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT_20260607_112807",
+  "zip_path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT_20260607_112807\\workbench_primary_teaching_workflow_nav_contract_0980C_review_package.zip",
+  "final_status": "CONTRACT_PASS",
+  "contract_only": true,
+  "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_workbench_primary_teaching_workflow_nav_contract_0980C.py",
+  "next_stage": "0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY",
+  "next_stage_requires_explicit_decision": true
+}

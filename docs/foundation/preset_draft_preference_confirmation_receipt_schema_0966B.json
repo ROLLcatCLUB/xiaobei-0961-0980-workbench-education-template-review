@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "0966 preset draft preference confirmation receipt schema",
+  "type": "object",
+  "required": [
+    "confirmation_id",
+    "source_selection_id",
+    "source_stage_chain",
+    "user_role",
+    "confirmation_intent",
+    "confirmation_status",
+    "teacher_confirmation_recorded",
+    "write_allowed_now",
+    "write_allowed_next",
+    "readonly",
+    "draft_preference_written",
+    "draft_preference_committed",
+    "teacher_profile_written",
+    "registry_store_written",
+    "memory_store_written",
+    "provider_called",
+    "next_allowed_action"
+  ],
+  "properties": {
+    "confirmation_id": {
+      "type": "string"
+    },
+    "source_selection_id": {
+      "type": "string"
+    },
+    "source_stage_chain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "user_role": {
+      "enum": [
+        "ordinary_teacher",
+        "advanced_teacher",
+        "admin"
+      ]
+    },
+    "confirmation_intent": {
+      "enum": [
+        "confirm_draft_preference_selection",
+        "cancel_selection",
+        "request_publish_or_activate"
+      ]
+    },
+    "confirmation_status": {
+      "enum": [
+        "confirmed_write_gate_candidate",
+        "cancelled_no_write",
+        "blocked_requires_admin_gate"
+      ]
+    },
+    "teacher_confirmation_recorded": {
+      "type": "boolean"
+    },
+    "write_allowed_now": {
+      "const": false
+    },
+    "write_allowed_next": {
+      "type": "boolean"
+    },
+    "readonly": {
+      "const": true
+    },
+    "draft_preference_written": {
+      "const": false
+    },
+    "draft_preference_committed": {
+      "const": false
+    },
+    "teacher_profile_written": {
+      "const": false
+    },
+    "registry_store_written": {
+      "const": false
+    },
+    "memory_store_written": {
+      "const": false
+    },
+    "provider_called": {
+      "const": false
+    },
+    "next_allowed_action": {
+      "enum": [
+        "open_write_apply_contract",
+        "no_write",
+        "hold_for_admin_gate"
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "stage_id": "0980L_DOCUMENT_TO_TEMPLATE_CANDIDATE_SKILL_SCOPE_CONTRACT",
+  "stage_code": "0980L",
+  "final_status": "CONTRACT_PASS",
+  "zip_file": "document_to_template_candidate_skill_scope_contract_0980L.zip",
+  "zip_entry_count": 13,
+  "zip_entries": [
+    "docs/contracts/workbench_skill_registry_v1.json",
+    "docs/contracts/workbench_agent_capability_registry_v1.json",
+    "docs/foundation/document_to_template_candidate_skill_scope_contract_0980L.md",
+    "docs/foundation/document_to_template_candidate_skill_scope_contract_0980L.json",
+    "docs/foundation/document_to_template_candidate_skill_schema_0980L.json",
+    "samples/document_to_template_0980L/anonymized_teaching_work_plan_document_profile_0980L.json",
+    "outputs/document_to_template_0980L/teaching_work_plan_template_candidate_0980L.json",
+    "outputs/document_to_template_0980L/teaching_work_plan_prompt_candidate_0980L.json",
+    "docs/audit/document_to_template_candidate_skill_scope_contract_0980L_report.md",
+    "docs/audit/document_to_template_candidate_skill_scope_contract_0980L_result.json",
+    "docs/audit/document_to_template_candidate_skill_scope_contract_0980L_checklist.json",
+    "scripts/validate_document_to_template_candidate_skill_scope_contract_0980L.py",
+    "docs/audit_packages/document_to_template_candidate_skill_scope_contract_0980L_manifest.json"
+  ],
+  "zip_sha256_note": "Computed after packaging and reported externally to avoid circular self-hash claims.",
+  "next_stage": "0980M_DOCUMENT_TO_TEMPLATE_CANDIDATE_READONLY_EXTRACTOR_APPLY",
+  "next_stage_requires_explicit_decision": true
+}

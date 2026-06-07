@@ -1,0 +1,94 @@
+{
+  "fixture_id": "anonymized_teaching_work_plan_document_profile_0980L",
+  "source_type": "teacher_uploaded_docx",
+  "original_document_packaged": false,
+  "original_document_path_stored": false,
+  "anonymized": true,
+  "derived_structure_only": true,
+  "document_profile": {
+    "document_kind_detected": "teaching_work_plan_with_schedule_tables",
+    "paragraph_count": 147,
+    "table_count": 2,
+    "title_pattern": "{school_year}{semester}{grade_subject}教学工作计划",
+    "section_headings_detected": [
+      "教学理念与目标",
+      "教学重难点",
+      "学情分析",
+      "教学措施",
+      "教学内容",
+      "教学进度表"
+    ],
+    "subsections_detected": [
+      "教学理念",
+      "教学目标",
+      "知识与技能",
+      "过程与方法",
+      "情感态度与价值观",
+      "教学重点",
+      "教学难点"
+    ],
+    "table_profiles": [
+      {
+        "table_index": 1,
+        "classified_as": "unit_content_table",
+        "headers": [
+          "单元",
+          "主题",
+          "主要内容"
+        ],
+        "row_count_without_header": 8
+      },
+      {
+        "table_index": 2,
+        "classified_as": "semester_schedule_table",
+        "headers": [
+          "周次",
+          "日期",
+          "单元",
+          "教学内容",
+          "课时",
+          "备注"
+        ],
+        "row_count_without_header": 16
+      }
+    ],
+    "mixed_material_detected": true,
+    "mixed_material_notes": [
+      "The document contains teaching work plan sections.",
+      "The document contains a unit content table.",
+      "The document contains a semester schedule table.",
+      "The document also contains lesson-reference spillover after the planning table."
+    ]
+  },
+  "classification_summary": {
+    "primary_template_type": "teaching_work_plan",
+    "secondary_template_types": [
+      "semester_schedule_table",
+      "unit_lesson_allocation"
+    ],
+    "out_of_scope_for_teaching_planning": [
+      {
+        "section_hint": "single_lesson_reference_after_schedule",
+        "suggested_route": "lesson_plan_template_candidate",
+        "reason": "This section is useful, but it belongs to classroom lesson design rather than semester teaching planning."
+      }
+    ],
+    "teacher_review_required": true
+  },
+  "forbidden_field_scan": {
+    "student_name": false,
+    "student_id": false,
+    "student_work_original_image": false,
+    "phone": false,
+    "email": false,
+    "feishu_token": false,
+    "env_secret": false,
+    "api_key": false,
+    "provider_raw_prompt": false,
+    "provider_raw_response": false,
+    "memory_raw_record": false,
+    "database_raw_record": false,
+    "local_absolute_path": false,
+    "server_path": false
+  }
+}

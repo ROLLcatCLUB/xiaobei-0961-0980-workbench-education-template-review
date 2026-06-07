@@ -1,0 +1,7 @@
+# 0978B_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_READONLY_APPLY
+
+Status: `PASS_WITH_VISIBILITY_CAVEAT`. Browser/product review for the template preference Workbench UI apply.
+
+Caveat: `screenshot_captured_but_template_preference_panel_not_visible_in_first_viewport`.
+
+Next: `0978C_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_RESULT`

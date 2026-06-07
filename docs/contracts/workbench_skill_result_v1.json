@@ -1,0 +1,21 @@
+{
+  "contract_id": "workbench_skill_result_v1",
+  "version": "066A_skill_result_v1",
+  "required_fields": [
+    "skill_call_id",
+    "skill_id",
+    "action_id",
+    "status",
+    "assistant_message",
+    "card_updates",
+    "write_allowed",
+    "requires_teacher_confirmation"
+  ],
+  "status_values": [
+    "completed",
+    "failed",
+    "blocked"
+  ],
+  "write_allowed": false,
+  "requires_teacher_confirmation": true
+}

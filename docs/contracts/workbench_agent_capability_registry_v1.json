@@ -1,0 +1,55 @@
+{
+  "contract_id": "workbench_agent_capability_registry_v1",
+  "version": "065A2",
+  "name": "小备 Agent 白名单能力 registry contract",
+  "description": "Agent Runtime 只能调用这里登记的安全能力。能力都是候选、预览或回复，不做正式写入。",
+  "allowed_next_actions": [
+    "ask_clarifying_question",
+    "update_context_only",
+    "generate_unit_brief_candidate",
+    "generate_semester_plan_candidate",
+    "generate_lesson_brief_candidate",
+    "refine_activity_candidate",
+    "generate_task_sheet_candidate",
+    "apply_last_candidate_to_preview",
+    "reject_last_candidate",
+    "modify_last_candidate",
+    "start_official_field_question_flow",
+    "answer_official_field",
+    "skip_official_field_with_fallback",
+    "open_package_preview",
+    "open_export_gate",
+    "create_export_record_preview",
+    "show_course_catalog_if_available",
+    "ask_teacher_to_choose_topic",
+    "ask_for_textbook_or_grade_plan",
+    "acknowledge_feedback_and_explain",
+    "revise_current_candidate_using_teacher_content",
+    "reply_only",
+    "answer_from_current_context"
+  ],
+  "capability_required_fields": [
+    "capability_id",
+    "allowed_intents",
+    "input_contract",
+    "output_contract",
+    "safety_policy",
+    "write_allowed"
+  ],
+  "forbidden_actions": [
+    "write_database",
+    "write_feishu",
+    "formal_score",
+    "connect_classroom_app",
+    "create_student_submit",
+    "real_export",
+    "shell_execute",
+    "arbitrary_file_write"
+  ],
+  "guard_rules": [
+    "任何 capability 的 write_allowed 必须为 false。",
+    "任何 next_action 不在白名单内必须拒绝。",
+    "教师可见文案不得声称已保存、已发布、已评分或已导出。",
+    "所有候选和预览必须 teacher_review_required=true。"
+  ]
+}

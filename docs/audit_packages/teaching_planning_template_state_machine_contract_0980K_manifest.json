@@ -1,0 +1,18 @@
+{
+  "stage_id": "0980K_TEACHING_PLANNING_TEMPLATE_STATE_MACHINE_CONTRACT",
+  "stage_code": "0980K",
+  "final_status": "CONTRACT_PASS",
+  "zip_file": "teaching_planning_template_state_machine_contract_0980K.zip",
+  "zip_entry_count": 7,
+  "zip_entries": [
+    "docs/foundation/teaching_planning_template_state_machine_contract_0980K.md",
+    "docs/foundation/teaching_planning_template_state_machine_contract_0980K.json",
+    "docs/audit/teaching_planning_template_state_machine_contract_0980K_report.md",
+    "docs/audit/teaching_planning_template_state_machine_contract_0980K_result.json",
+    "docs/audit/teaching_planning_template_state_machine_contract_0980K_checklist.json",
+    "scripts/validate_teaching_planning_template_state_machine_contract_0980K.py",
+    "docs/audit_packages/teaching_planning_template_state_machine_contract_0980K_manifest.json"
+  ],
+  "next_stage": "0980L_TEACHING_PLANNING_AGENT_STATE_MACHINE_READONLY_BINDING_GATE",
+  "next_stage_requires_explicit_decision": true
+}

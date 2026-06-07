@@ -1,0 +1,7 @@
+# 0978A_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_OR_PRODUCT_REVIEW_GATE
+
+Status: `GATE_PASS`. Browser/product review for the template preference Workbench UI apply.
+
+Caveat: `screenshot_captured_but_template_preference_panel_not_visible_in_first_viewport`.
+
+Next: `0978B_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_READONLY_APPLY`

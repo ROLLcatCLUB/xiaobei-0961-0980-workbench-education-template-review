@@ -1,0 +1,11 @@
+{
+  "stage_id": "0980A_R1_WORKBENCH_TASK_LIST_TOPBAR_PLACEMENT_REPAIR",
+  "external_report_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980A_R1_WORKBENCH_TASK_LIST_TOPBAR_PLACEMENT_REPAIR_20260607_110511",
+  "zip_path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980A_R1_WORKBENCH_TASK_LIST_TOPBAR_PLACEMENT_REPAIR_20260607_110511\\workbench_task_list_topbar_placement_repair_0980A_R1_review_package.zip",
+  "zip_entry_count": 12,
+  "zip_sha256": "b38aab243742fe5eeda3c1075f7327215b75305f1ccc835e9fa986abda512ff1",
+  "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_workbench_task_list_topbar_placement_repair_0980A_R1.py",
+  "final_status": "PLACEMENT_REPAIR_PASS",
+  "next_stage": "0980B_WORKBENCH_CONTEXT_RENDER_SLOT_VIEWMODEL_CONTRACT",
+  "next_stage_requires_explicit_decision": true
+}

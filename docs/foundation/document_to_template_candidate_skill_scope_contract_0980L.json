@@ -1,0 +1,151 @@
+{
+  "stage_id": "0980L_DOCUMENT_TO_TEMPLATE_CANDIDATE_SKILL_SCOPE_CONTRACT",
+  "stage_code": "0980L",
+  "line": "workbench_platform_agent_skill_layer",
+  "created_at": "2026-06-07T15:20:00+08:00",
+  "final_status": "CONTRACT_PASS",
+  "scope": "skill_scope_contract_with_anonymized_fixture_and_candidate_preview",
+  "source_stage": "0980K_TEACHING_PLANNING_TEMPLATE_STATE_MACHINE_CONTRACT",
+  "skill": {
+    "skill_id": "document_to_template_candidate",
+    "display_name": "文档拆解为模板候选",
+    "skill_kind": "unified_capability_skill",
+    "description": "把老师主动提供的文档拆成字段候选、模板候选和提示词候选，等待老师审核。",
+    "one_skill_per_card": false,
+    "card_is_display_surface": true,
+    "template_type_drives_output": true,
+    "input_contract": "document_to_template_candidate_skill_input_0980L",
+    "output_contract": "document_to_template_candidate_skill_output_0980L",
+    "write_allowed": false,
+    "requires_teacher_confirmation": true,
+    "teacher_visible_summary": "我可以把你上传的文档拆成模板候选，确认前不会写入模板库。"
+  },
+  "supported_template_types": [
+    "teaching_work_plan",
+    "semester_schedule_table",
+    "unit_lesson_allocation",
+    "lesson_plan",
+    "material_list",
+    "evaluation_sheet",
+    "generic_teacher_template"
+  ],
+  "allowed_input_sources": [
+    "teacher_uploaded_docx",
+    "teacher_uploaded_pdf_text_extract",
+    "teacher_pasted_text",
+    "teacher_uploaded_table",
+    "approved_knowledge_base_excerpt"
+  ],
+  "forbidden_input_sources": [
+    "unrequested_local_file_scan",
+    "student_private_data",
+    "feishu_token_or_record",
+    "env_secret",
+    "provider_raw_prompt_response",
+    "memory_raw_record",
+    "database_raw_record"
+  ],
+  "workflow_steps": [
+    "document_structure_extract",
+    "section_classification",
+    "table_classification",
+    "field_schema_candidate_generate",
+    "template_candidate_generate",
+    "prompt_candidate_generate",
+    "uncertainty_marking",
+    "teacher_review_gate"
+  ],
+  "allowed_outputs": [
+    "document_structure_profile",
+    "field_schema_candidate",
+    "template_candidate",
+    "prompt_candidate",
+    "classification_report",
+    "teacher_review_questions"
+  ],
+  "teacher_review_actions": [
+    "accept_candidate",
+    "revise_candidate",
+    "reject_candidate",
+    "hold_for_more_evidence",
+    "mark_as_personal_template_candidate",
+    "mark_as_school_template_candidate",
+    "mark_as_system_preset_candidate"
+  ],
+  "template_candidate_states": [
+    "draft_template_candidate",
+    "pending_teacher_review",
+    "rejected_candidate",
+    "held_candidate"
+  ],
+  "source_document_profile": {
+    "fixture_path": "samples/document_to_template_0980L/anonymized_teaching_work_plan_document_profile_0980L.json",
+    "original_document_packaged": false,
+    "original_document_path_stored": false,
+    "anonymized": true,
+    "derived_structure_only": true
+  },
+  "sample_candidate_outputs": {
+    "template_candidate": "outputs/document_to_template_0980L/teaching_work_plan_template_candidate_0980L.json",
+    "prompt_candidate": "outputs/document_to_template_0980L/teaching_work_plan_prompt_candidate_0980L.json",
+    "candidate_status": "draft_template_candidate",
+    "teacher_review_status": "pending_review"
+  },
+  "relationship_to_skill_layer": {
+    "existing_skill_registry_contract": "docs/contracts/workbench_skill_registry_v1.json",
+    "existing_capability_registry_contract": "docs/contracts/workbench_agent_capability_registry_v1.json",
+    "runtime_registry_modified": false,
+    "backend_registry_modified": false,
+    "registry_entry_created": false
+  },
+  "relationship_to_0980K": {
+    "0980K_contract_referenced": true,
+    "0980K_ui_files_modified": false,
+    "teaching_planning_template_can_use_candidate_later": true,
+    "textbook_catalog_remains_optional": true
+  },
+  "safety_boundary": {
+    "contract_only": true,
+    "readonly_fixture_profile": true,
+    "candidate_preview_only": true,
+    "write_allowed": false,
+    "registry_write_allowed": false,
+    "runtime_skill_registered": false,
+    "backend_registry_modified": false,
+    "frontend_modified": false,
+    "active_template_created": false,
+    "active_field_scheme_created": false,
+    "template_store_written": false,
+    "database_written": false,
+    "provider_called": false,
+    "provider_context_injection": false,
+    "memory_read": false,
+    "memory_write": false,
+    "retrieval_enabled": false,
+    "feishu_read": false,
+    "feishu_write": false,
+    "student_data_read": false,
+    "env_secret_read": false,
+    "endpoint_created": false,
+    "formal_export_created": false
+  },
+  "forbidden_actions": [
+    "write_database",
+    "write_feishu",
+    "formal_scoring",
+    "classroom_app_connect",
+    "create_student_submit",
+    "real_export",
+    "overwrite_final_content",
+    "bypass_teacher_confirmation",
+    "shell_execute",
+    "arbitrary_file_write",
+    "registry_write",
+    "active_template_create",
+    "provider_call",
+    "provider_context_injection",
+    "memory_store_write"
+  ],
+  "next_stage": "0980M_DOCUMENT_TO_TEMPLATE_CANDIDATE_READONLY_EXTRACTOR_APPLY",
+  "next_stage_requires_explicit_decision": true
+}

@@ -1,0 +1,80 @@
+{
+  "store_scope_id": "template_preference_store_scope_v0",
+  "store_type": "logical_template_preference_store_contract_only",
+  "owner_scope": "teacher_or_workspace_subject_scope",
+  "record_lifecycle": [
+    "draft_preference_candidate",
+    "confirmed_preference_record",
+    "superseded_preference_record",
+    "revoked_preference_record"
+  ],
+  "supported_template_domains": [
+    "lesson_prep",
+    "semester_planning",
+    "unit_design",
+    "classroom_design",
+    "assignment_design",
+    "assessment_design",
+    "teaching_research"
+  ],
+  "permission_boundary": {
+    "ordinary_teacher": [
+      "view",
+      "select_candidate",
+      "confirm_candidate",
+      "revoke_own_preference_candidate"
+    ],
+    "advanced_teacher": [
+      "view",
+      "select_candidate",
+      "confirm_candidate",
+      "revise_own_template_mapping_candidate"
+    ],
+    "admin": [
+      "view",
+      "approve_store_policy_candidate",
+      "publish_template_policy_after_gate"
+    ]
+  },
+  "not_memory_store": true,
+  "memory_handoff_allowed_now": false,
+  "real_store_created": false,
+  "store_written": false,
+  "database_connected": false,
+  "endpoint_created": false,
+  "preference_store_written": false,
+  "draft_preference_written": false,
+  "draft_preference_committed": false,
+  "teacher_profile_written": false,
+  "user_preference_store_written": false,
+  "registry_store_written": false,
+  "preset_library_store_written": false,
+  "memory_store_written": false,
+  "memory_read": false,
+  "memory_write": false,
+  "memory_candidate_created": false,
+  "memory_candidate_promoted": false,
+  "retrieval_enabled": false,
+  "provider_called": false,
+  "provider_context_injection": false,
+  "frontend_modified": false,
+  "frontend_workbench_index_modified": false,
+  "backend_modified": false,
+  "runtime_modified": false,
+  "route_created": false,
+  "import_created": false,
+  "server_modified": false,
+  "database_written": false,
+  "active_preset_scheme_created": false,
+  "published_preset_scheme_created": false,
+  "ordinary_teacher_activated": false,
+  "agent_published": false,
+  "agent_activated": false,
+  "admin_publish_performed": false,
+  "admin_activation_performed": false,
+  "student_data_read": false,
+  "feishu_read": false,
+  "env_secret_read": false,
+  "real_classroom_log_read": false,
+  "formal_generation_created": false
+}

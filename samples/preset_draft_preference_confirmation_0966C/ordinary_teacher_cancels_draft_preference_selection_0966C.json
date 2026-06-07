@@ -1,0 +1,11 @@
+{
+  "fixture_id": "ordinary_teacher_cancels_draft_preference_selection_0966C",
+  "source_selection_id": "selection_ordinary_teacher_selects_default_preset_as_draft_preference",
+  "user_role": "ordinary_teacher",
+  "confirmation_intent": "cancel_selection",
+  "expected_confirmation_status": "cancelled_no_write",
+  "expected_next_allowed_action": "no_write",
+  "write_allowed_next": false,
+  "contains_real_student_data": false,
+  "contains_secret": false
+}

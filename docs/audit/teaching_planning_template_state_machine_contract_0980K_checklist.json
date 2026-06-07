@@ -1,0 +1,21 @@
+{
+  "stage_id": "0980K_TEACHING_PLANNING_TEMPLATE_STATE_MACHINE_CONTRACT",
+  "checks": {
+    "contract_json_present": true,
+    "contract_markdown_present": true,
+    "stage_sequence_defined": true,
+    "required_fields_defined": true,
+    "optional_textbook_catalog_defined": true,
+    "readiness_rule_defined": true,
+    "visual_state_rules_defined": true,
+    "demo_states_defined": true,
+    "teaching_planning_output_sections_defined": true,
+    "non_planning_output_sections_excluded": true,
+    "agent_allowed_actions_defined": true,
+    "agent_forbidden_actions_defined": true,
+    "teacher_confirmation_required": true,
+    "contract_only_boundary": true,
+    "backend_provider_memory_database_endpoint_forbidden": true
+  },
+  "final_status": "CONTRACT_PASS"
+}

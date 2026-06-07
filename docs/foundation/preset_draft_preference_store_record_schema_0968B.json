@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "0968 template draft preference store record schema",
+  "type": "object",
+  "required": [
+    "record_id",
+    "store_scope_id",
+    "owner_scope",
+    "teacher_role",
+    "template_domain",
+    "template_scheme_id",
+    "preference_status",
+    "source_confirmation_id",
+    "permission_snapshot",
+    "ttl_policy",
+    "supersedes",
+    "readonly_preview",
+    "real_store_created",
+    "store_written",
+    "memory_store_written",
+    "provider_called"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "store_scope_id": {
+      "const": "template_preference_store_scope_v0"
+    },
+    "owner_scope": {
+      "enum": [
+        "teacher_private",
+        "workspace_subject",
+        "school_subject_group"
+      ]
+    },
+    "teacher_role": {
+      "enum": [
+        "ordinary_teacher",
+        "advanced_teacher",
+        "admin"
+      ]
+    },
+    "template_domain": {
+      "enum": [
+        "lesson_prep",
+        "semester_planning",
+        "unit_design",
+        "classroom_design",
+        "assignment_design",
+        "assessment_design",
+        "teaching_research"
+      ]
+    },
+    "template_scheme_id": {
+      "type": "string"
+    },
+    "preference_status": {
+      "enum": [
+        "draft_preference_candidate",
+        "confirmed_preference_record",
+        "superseded_preference_record",
+        "revoked_preference_record"
+      ]
+    },
+    "source_confirmation_id": {
+      "type": "string"
+    },
+    "permission_snapshot": {
+      "type": "object"
+    },
+    "ttl_policy": {
+      "enum": [
+        "until_replaced",
+        "one_semester",
+        "one_unit",
+        "one_turn"
+      ]
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "readonly_preview": {
+      "const": true
+    },
+    "real_store_created": {
+      "const": false
+    },
+    "store_written": {
+      "const": false
+    },
+    "memory_store_written": {
+      "const": false
+    },
+    "provider_called": {
+      "const": false
+    }
+  }
+}

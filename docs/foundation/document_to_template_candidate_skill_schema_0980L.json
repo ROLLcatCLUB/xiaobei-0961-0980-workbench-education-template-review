@@ -1,0 +1,147 @@
+{
+  "schema_id": "document_to_template_candidate_skill_schema_0980L",
+  "version": "0980L",
+  "input_schema": {
+    "required": [
+      "skill_call_id",
+      "skill_id",
+      "source_document_ref",
+      "source_type",
+      "template_type_hint",
+      "teacher_intent",
+      "write_allowed",
+      "requires_teacher_confirmation"
+    ],
+    "properties": {
+      "skill_call_id": {
+        "type": "string"
+      },
+      "skill_id": {
+        "const": "document_to_template_candidate"
+      },
+      "source_document_ref": {
+        "type": "string",
+        "rule": "teacher_uploaded_or_pasted_reference_only"
+      },
+      "source_type": {
+        "enum": [
+          "teacher_uploaded_docx",
+          "teacher_uploaded_pdf_text_extract",
+          "teacher_pasted_text",
+          "teacher_uploaded_table",
+          "approved_knowledge_base_excerpt"
+        ]
+      },
+      "template_type_hint": {
+        "enum": [
+          "teaching_work_plan",
+          "semester_schedule_table",
+          "unit_lesson_allocation",
+          "lesson_plan",
+          "material_list",
+          "evaluation_sheet",
+          "generic_teacher_template",
+          "unknown"
+        ]
+      },
+      "teacher_intent": {
+        "type": "string"
+      },
+      "write_allowed": {
+        "const": false
+      },
+      "requires_teacher_confirmation": {
+        "const": true
+      }
+    }
+  },
+  "output_schema": {
+    "required": [
+      "skill_call_id",
+      "skill_id",
+      "status",
+      "document_structure_profile",
+      "field_schema_candidate",
+      "template_candidate",
+      "prompt_candidate",
+      "classification_report",
+      "teacher_review_questions",
+      "write_allowed",
+      "requires_teacher_confirmation",
+      "registry_write_allowed",
+      "active_template_created"
+    ],
+    "properties": {
+      "skill_id": {
+        "const": "document_to_template_candidate"
+      },
+      "status": {
+        "enum": [
+          "candidate_generated",
+          "blocked_by_forbidden_source",
+          "needs_teacher_clarification"
+        ]
+      },
+      "document_structure_profile": {
+        "type": "object"
+      },
+      "field_schema_candidate": {
+        "type": "array"
+      },
+      "template_candidate": {
+        "type": "object"
+      },
+      "prompt_candidate": {
+        "type": "object"
+      },
+      "classification_report": {
+        "type": "object"
+      },
+      "teacher_review_questions": {
+        "type": "array"
+      },
+      "write_allowed": {
+        "const": false
+      },
+      "requires_teacher_confirmation": {
+        "const": true
+      },
+      "registry_write_allowed": {
+        "const": false
+      },
+      "active_template_created": {
+        "const": false
+      }
+    }
+  },
+  "candidate_object_required_fields": [
+    "candidate_id",
+    "candidate_status",
+    "teacher_review_status",
+    "template_type",
+    "source_summary",
+    "evidence_refs",
+    "field_schema_candidate",
+    "prompt_candidate_ref",
+    "out_of_scope_sections",
+    "write_allowed",
+    "registry_write_allowed",
+    "active_template_created"
+  ],
+  "forbidden_registry_ids": [
+    "student_name",
+    "student_id",
+    "student_work_original_image",
+    "phone",
+    "email",
+    "feishu_token",
+    "env_secret",
+    "api_key",
+    "provider_raw_prompt",
+    "provider_raw_response",
+    "memory_raw_record",
+    "database_raw_record",
+    "local_absolute_path",
+    "server_path"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "0970 template preference sidecar file schema contract",
+  "type": "object",
+  "required": [
+    "sidecar_version",
+    "store_scope_id",
+    "records",
+    "audit",
+    "rollback",
+    "readonly_contract_only",
+    "sidecar_file_created",
+    "sidecar_file_written"
+  ],
+  "properties": {
+    "sidecar_version": {
+      "const": "template_preference_sidecar_v0"
+    },
+    "store_scope_id": {
+      "const": "template_preference_store_scope_v0"
+    },
+    "records": {
+      "type": "array"
+    },
+    "audit": {
+      "type": "object"
+    },
+    "rollback": {
+      "type": "object"
+    },
+    "readonly_contract_only": {
+      "const": true
+    },
+    "sidecar_file_created": {
+      "const": false
+    },
+    "sidecar_file_written": {
+      "const": false
+    }
+  }
+}

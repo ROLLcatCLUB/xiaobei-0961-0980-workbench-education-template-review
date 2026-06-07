@@ -1,0 +1,7 @@
+{
+  "fixture_id": "valid_semester_planning_private_sidecar_record_0970D",
+  "target_path": "platform_core/template_preference_store_sidecar/template_preferences.v0.synthetic.json",
+  "template_domain": "semester_planning",
+  "owner_scope": "teacher_private",
+  "expected_allowed": true
+}

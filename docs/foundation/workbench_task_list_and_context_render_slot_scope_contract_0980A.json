@@ -1,0 +1,76 @@
+{
+  "stage_id": "0980A_WORKBENCH_TASK_LIST_AND_CONTEXT_RENDER_SLOT_SCOPE_CONTRACT",
+  "stage_code": "0980A",
+  "line": "workbench_information_architecture",
+  "created_at": "2026-06-07T10:56:54.629030+08:00",
+  "final_status": "CONTRACT_AND_MINIMAL_VISIBLE_APPLY_PASS",
+  "scope": "task_list_and_context_render_slot_scope_with_minimal_visible_apply",
+  "source_stage": "0979F_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_V0_SEAL",
+  "product_decision": "separate_task_candidate_area_from_template_scheme_recommendation",
+  "top_level_menu": {
+    "name": "task_list",
+    "location": "topbar_current_doc_tabs",
+    "answers": "what_the_teacher_is_preparing_to_do",
+    "visible_apply_performed": true
+  },
+  "context_render_slot": {
+    "location": "right_workspace_stage_head_progress_strip_and_static_fallback_callout",
+    "answers": "current_task_progress_next_step_and_future_submenus",
+    "slot_marker": "data-context-render-slot=\"0980A\"",
+    "render_slot_kind": "secondary_menu_progress",
+    "fixed_template_recommendation_removed_from_runtime_focus_body": true
+  },
+  "template_scheme_area": {
+    "meaning": "template_or_field_scheme_selection_after_task_is_known",
+    "kept_separate_from_task_list": true,
+    "preset_library_card_preserved_as_template_area": true,
+    "template_modification_requires_future_gate": true
+  },
+  "teacher_status_boundary": {
+    "top_chip_meaning": "workbench_task_status_not_teacher_identity_status",
+    "top_chip_label": "current_waiting_task"
+  },
+  "target_files": [
+    "frontend/workbench/index.html",
+    "frontend/workbench/workbench_focus_workspace_v1.js",
+    "frontend/workbench/workbench_compact_review_layout_v1.css"
+  ],
+  "target_file_sha256_after": {
+    "index": "d0f4e5c4798dcc4cc7d839c472ff10e4e76478cf64cc51e1639d680aea5f62d8",
+    "runtime": "3ad7f6cd49c7df9f70e1f76be9d5575fefd5d88a623618d617f243d1bfc55b5e",
+    "css": "ff2af1aacc4d9eb4ce58bf381db5595c18596e808656f02ff3c445caeb211b2f"
+  },
+  "screenshot_path": "outputs/workbench_task_list_context_slot_0980A/browser_smoke_0980A.png",
+  "screenshot_sha256": "085859f4798932305f689adff6cdf81773cdfc0f2400545f6c4684c31a924dc4",
+  "minimal_visible_apply_performed": true,
+  "frontend_modified": true,
+  "frontend_workbench_index_modified": true,
+  "frontend_focus_workspace_runtime_modified": true,
+  "frontend_css_modified": true,
+  "top_task_list_visible": true,
+  "context_render_slot_visible": true,
+  "old_candidate_modify_component_label_removed": true,
+  "next_stage": "0980B_WORKBENCH_CONTEXT_RENDER_SLOT_VIEWMODEL_CONTRACT",
+  "next_stage_requires_explicit_decision": true,
+  "backend_modified": false,
+  "provider_called": false,
+  "provider_context_injection": false,
+  "memory_read": false,
+  "memory_write": false,
+  "memory_store_written": false,
+  "database_connected": false,
+  "database_written": false,
+  "route_created": false,
+  "endpoint_created": false,
+  "active_field_scheme_created": false,
+  "template_registry_written": false,
+  "teacher_profile_written": false,
+  "student_data_read": false,
+  "feishu_read": false,
+  "env_secret_read": false,
+  "scoring_created": false,
+  "export_created": false,
+  "deploy_created": false,
+  "template_recommendation_interaction_enabled": false,
+  "template_preference_written": false
+}

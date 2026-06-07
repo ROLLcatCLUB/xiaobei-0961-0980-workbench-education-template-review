@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "0971 template preference sidecar candidate payload schema",
+  "type": "object",
+  "required": [
+    "sidecar_version",
+    "store_scope_id",
+    "target_sidecar_path",
+    "records",
+    "audit",
+    "rollback",
+    "readonly_candidate_only",
+    "sidecar_file_created",
+    "sidecar_file_written"
+  ],
+  "properties": {
+    "sidecar_version": {
+      "const": "template_preference_sidecar_v0"
+    },
+    "store_scope_id": {
+      "const": "template_preference_store_scope_v0"
+    },
+    "target_sidecar_path": {
+      "const": "platform_core/template_preference_store_sidecar/template_preferences.v0.synthetic.json"
+    },
+    "records": {
+      "type": "array"
+    },
+    "audit": {
+      "type": "object"
+    },
+    "rollback": {
+      "type": "object"
+    },
+    "readonly_candidate_only": {
+      "const": true
+    },
+    "sidecar_file_created": {
+      "const": false
+    },
+    "sidecar_file_written": {
+      "const": false
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "stage_id": "0980K_TEACHING_PLANNING_TEMPLATE_STATE_MACHINE_CONTRACT",
+  "stage_code": "0980K",
+  "final_status": "CONTRACT_PASS",
+  "contract_only": true,
+  "required_field_count": 4,
+  "textbook_catalog_optional": true,
+  "readiness_badge_format": "X/4",
+  "missing_required_action_label": "待补充",
+  "ready_action_label": "生成课务安排",
+  "demo_states": [
+    "empty",
+    "filled",
+    "preview",
+    "review"
+  ],
+  "output_sections": [
+    "教学工作计划",
+    "课务日程表",
+    "单元课时分配",
+    "校历与活动周"
+  ],
+  "excluded_output_sections": [
+    "教师阅读版",
+    "材料清单",
+    "评价建议表"
+  ],
+  "agent_thinking_preview_hidden_by_default": true,
+  "teacher_confirmation_required_before_formal_output": true,
+  "backend_modified": false,
+  "provider_called": false,
+  "provider_context_injection": false,
+  "memory_read": false,
+  "memory_write": false,
+  "registry_written": false,
+  "database_written": false,
+  "endpoint_created": false,
+  "formal_export_created": false,
+  "real_schedule_written": false,
+  "next_stage": "0980L_TEACHING_PLANNING_AGENT_STATE_MACHINE_READONLY_BINDING_GATE",
+  "next_stage_requires_explicit_decision": true
+}

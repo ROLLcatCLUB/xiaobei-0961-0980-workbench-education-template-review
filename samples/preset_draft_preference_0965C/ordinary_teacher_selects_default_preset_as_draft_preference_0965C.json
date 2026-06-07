@@ -1,0 +1,11 @@
+{
+  "fixture_id": "ordinary_teacher_selects_default_preset_as_draft_preference_0965C",
+  "user_role": "ordinary_teacher",
+  "source_visible_entry": "workbench_preset_library_readonly_card",
+  "preset_scheme_id": "default_art_lesson_prep_scheme_v0_candidate",
+  "selection_intent": "select_as_draft_preference",
+  "expected_candidate_status": "draft_preference_selection_candidate",
+  "expected_next_allowed_action": "open_confirmation_gate",
+  "contains_real_student_data": false,
+  "contains_secret": false
+}

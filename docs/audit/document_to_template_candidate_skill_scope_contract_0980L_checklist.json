@@ -1,0 +1,46 @@
+{
+  "stage_id": "0980L_DOCUMENT_TO_TEMPLATE_CANDIDATE_SKILL_SCOPE_CONTRACT",
+  "checks": [
+    {
+      "id": "unified_skill_not_per_card",
+      "status": "PASS"
+    },
+    {
+      "id": "existing_skill_layer_referenced_but_not_modified",
+      "status": "PASS"
+    },
+    {
+      "id": "fixture_anonymized_original_doc_not_packaged",
+      "status": "PASS"
+    },
+    {
+      "id": "template_candidate_preview_only",
+      "status": "PASS"
+    },
+    {
+      "id": "prompt_candidate_preview_only",
+      "status": "PASS"
+    },
+    {
+      "id": "teacher_review_required",
+      "status": "PASS"
+    },
+    {
+      "id": "registry_write_forbidden",
+      "status": "PASS"
+    },
+    {
+      "id": "runtime_backend_frontend_untouched",
+      "status": "PASS"
+    },
+    {
+      "id": "provider_memory_feishu_student_secret_forbidden",
+      "status": "PASS"
+    },
+    {
+      "id": "zip_manifest_clean_paths",
+      "status": "PASS"
+    }
+  ],
+  "final_status": "CONTRACT_PASS"
+}

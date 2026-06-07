@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "preset_library_workbench_visible_preview_viewmodel_schema_0961B",
+  "title": "Preset Library Workbench Visible Preview ViewModel Candidate Schema 0961B",
+  "type": "object",
+  "required": [
+    "visible_preview_candidate_id",
+    "source_workbench_binding_candidate_id",
+    "source_preset_scheme_id",
+    "surface",
+    "display_mode",
+    "audience_roles",
+    "teacher_visible_label",
+    "agent_recommendation_hint",
+    "allowed_preview_actions",
+    "forbidden_preview_actions",
+    "readonly",
+    "mount_preview_only",
+    "route_created",
+    "import_created",
+    "index_html_modified",
+    "frontend_runtime_modified",
+    "backend_endpoint_created",
+    "provider_call_allowed",
+    "memory_write_allowed",
+    "registry_store_write_allowed",
+    "rollback_anchor",
+    "audit_refs"
+  ],
+  "properties": {
+    "visible_preview_candidate_id": {
+      "type": "string"
+    },
+    "source_workbench_binding_candidate_id": {
+      "type": "string"
+    },
+    "source_preset_scheme_id": {
+      "type": "string"
+    },
+    "surface": {
+      "enum": [
+        "workbench_preset_library_panel_preview_candidate"
+      ]
+    },
+    "display_mode": {
+      "enum": [
+        "readonly_visible_preview_candidate"
+      ]
+    },
+    "audience_roles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ordinary_teacher",
+          "advanced_teacher",
+          "administrator",
+          "agent_xiaobei"
+        ]
+      }
+    },
+    "teacher_visible_label": {
+      "type": "string"
+    },
+    "agent_recommendation_hint": {
+      "type": "string"
+    },
+    "allowed_preview_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "forbidden_preview_actions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "readonly": {
+      "const": true
+    },
+    "mount_preview_only": {
+      "const": true
+    },
+    "route_created": {
+      "const": false
+    },
+    "import_created": {
+      "const": false
+    },
+    "index_html_modified": {
+      "const": false
+    },
+    "frontend_runtime_modified": {
+      "const": false
+    },
+    "backend_endpoint_created": {
+      "const": false
+    },
+    "provider_call_allowed": {
+      "const": false
+    },
+    "memory_write_allowed": {
+      "const": false
+    },
+    "registry_store_write_allowed": {
+      "const": false
+    },
+    "rollback_anchor": {
+      "type": "string"
+    },
+    "audit_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

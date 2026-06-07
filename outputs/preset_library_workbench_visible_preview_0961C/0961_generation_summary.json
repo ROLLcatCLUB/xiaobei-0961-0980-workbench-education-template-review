@@ -1,0 +1,62 @@
+{
+  "timestamp": "20260607_074120",
+  "created": {
+    "0961A": {
+      "slug": "preset_library_workbench_visible_preview_or_hold_gate_0961A",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961A_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_OR_HOLD_GATE_20260607_074120",
+      "status": "PASS"
+    },
+    "0961B": {
+      "slug": "preset_library_workbench_visible_preview_viewmodel_schema_contract_0961B",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961B_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_VIEWMODEL_SCHEMA_CONTRACT_20260607_074120",
+      "status": "CONTRACT_PASS"
+    },
+    "0961C": {
+      "slug": "preset_library_workbench_visible_preview_readonly_mount_preview_0961C",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961C_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_READONLY_MOUNT_PREVIEW_20260607_074120",
+      "status": "PASS"
+    },
+    "0961D": {
+      "slug": "preset_library_workbench_visible_preview_smoke_0961D",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961D_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_SMOKE_20260607_074120",
+      "status": "PASS"
+    },
+    "0961E": {
+      "slug": "preset_library_workbench_visible_preview_gate_seal_0961E",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961E_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_GATE_SEAL_20260607_074120",
+      "status": "SEALED"
+    }
+  },
+  "zip_infos": {
+    "0961A": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961A_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_OR_HOLD_GATE_20260607_074120\\preset_library_workbench_visible_preview_or_hold_gate_0961A_review_package.zip",
+      "sha256": "7f427f83902de06e91c8079e772db8617b4878b700da335b9f11a36bfdc4989b",
+      "entry_count": 7,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961A_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_OR_HOLD_GATE_20260607_074120"
+    },
+    "0961B": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961B_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_VIEWMODEL_SCHEMA_CONTRACT_20260607_074120\\preset_library_workbench_visible_preview_viewmodel_schema_contract_0961B_review_package.zip",
+      "sha256": "d4a64c9f3d04c9b1cd24489d11e344c043c6b6a530f7fed6f3bfce6fb10ce048",
+      "entry_count": 8,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961B_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_VIEWMODEL_SCHEMA_CONTRACT_20260607_074120"
+    },
+    "0961C": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961C_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_READONLY_MOUNT_PREVIEW_20260607_074120\\preset_library_workbench_visible_preview_readonly_mount_preview_0961C_review_package.zip",
+      "sha256": "f1514c59492b2a06f23a4dd84394b3c756ea617fd1bccdbad8ea7a02cc971169",
+      "entry_count": 11,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961C_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_READONLY_MOUNT_PREVIEW_20260607_074120"
+    },
+    "0961D": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961D_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_SMOKE_20260607_074120\\preset_library_workbench_visible_preview_smoke_0961D_review_package.zip",
+      "sha256": "1658dabcc6ff227c20e24cb0dfe0ecc5a55e9631fe8a3ee2c0233a2108a16777",
+      "entry_count": 11,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961D_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_SMOKE_20260607_074120"
+    },
+    "0961E": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961E_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_GATE_SEAL_20260607_074120\\preset_library_workbench_visible_preview_gate_seal_0961E_review_package.zip",
+      "sha256": "1461533f67f0560c873baef0e151532c25c15bb3121289f318064b7cd108984a",
+      "entry_count": 11,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0961E_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_GATE_SEAL_20260607_074120"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "0965 preset draft preference selection candidate schema",
+  "type": "object",
+  "required": [
+    "selection_id",
+    "source_stage_chain",
+    "source_visible_entry",
+    "preset_scheme_id",
+    "user_role",
+    "selection_intent",
+    "candidate_status",
+    "teacher_confirmation_required",
+    "readonly",
+    "draft_preference_written",
+    "draft_preference_committed",
+    "active_preset_scheme_created",
+    "registry_store_written",
+    "provider_called",
+    "memory_store_written",
+    "next_allowed_action"
+  ],
+  "properties": {
+    "selection_id": {
+      "type": "string"
+    },
+    "source_stage_chain": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_visible_entry": {
+      "const": "workbench_preset_library_readonly_card"
+    },
+    "preset_scheme_id": {
+      "type": "string"
+    },
+    "user_role": {
+      "enum": [
+        "ordinary_teacher",
+        "advanced_teacher",
+        "admin"
+      ]
+    },
+    "selection_intent": {
+      "enum": [
+        "select_as_draft_preference",
+        "request_publish_or_activate",
+        "inspect_only"
+      ]
+    },
+    "candidate_status": {
+      "enum": [
+        "draft_preference_selection_candidate",
+        "blocked_requires_admin_gate",
+        "inspect_only_no_candidate"
+      ]
+    },
+    "teacher_confirmation_required": {
+      "const": true
+    },
+    "readonly": {
+      "const": true
+    },
+    "draft_preference_written": {
+      "const": false
+    },
+    "draft_preference_committed": {
+      "const": false
+    },
+    "active_preset_scheme_created": {
+      "const": false
+    },
+    "registry_store_written": {
+      "const": false
+    },
+    "provider_called": {
+      "const": false
+    },
+    "memory_store_written": {
+      "const": false
+    },
+    "next_allowed_action": {
+      "enum": [
+        "open_confirmation_gate",
+        "hold_for_admin_gate",
+        "no_write"
+      ]
+    }
+  }
+}

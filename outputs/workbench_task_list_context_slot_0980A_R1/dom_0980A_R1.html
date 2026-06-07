@@ -1,0 +1,825 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN" data-workbench-layout="B"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小备工作台 v1.5.3</title>
+<style>
+:root{--ink:#203833;--muted:#6d817b;--paper:#fffdf8;--line:#dbe7df;--teal:#16846f;--teal-2:#20a48b;--blue:#4b8aa3;--sand:#f1d795;--amber:#d58b2a;--deep:#173c35;--mint:#edf6f1;--cream:#fff2d4;--shadow:0 24px 70px rgba(32,56,51,.12);--shadow-card:0 18px 45px rgba(32,56,51,.08);--shadow-soft:0 8px 22px rgba(32,56,51,.05);--shadow-btn:0 12px 28px rgba(22,132,111,.22);--radius:22px;--radius-lg:28px;--font-suite:"Source Han Serif SC","Noto Serif SC","PingFang SC","Microsoft YaHei",serif}
+*{box-sizing:border-box}html{font-size:14px;height:100%;overflow:hidden}body{height:100%;margin:0;overflow:hidden;font-family:var(--font-suite);color:var(--ink);background:radial-gradient(circle at 12% 8%,rgba(241,215,149,.35),transparent 28%),radial-gradient(circle at 88% 14%,rgba(80,157,139,.16),transparent 32%),linear-gradient(135deg,#f7f8f1 0%,#edf5ef 48%,#f8f2df 100%)}button,input,textarea,select{font:inherit}.app{height:100vh;min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:12px}.topbar{display:grid;grid-template-columns:minmax(250px,auto) minmax(0,1fr) auto;align-items:center;gap:16px;min-height:58px;padding:10px 14px;border:1px solid rgba(255,255,255,.72);border-radius:24px;background:rgba(255,253,248,.72);box-shadow:0 18px 44px rgba(32,56,51,.08);backdrop-filter:blur(16px);z-index:5}.brand{display:flex;align-items:center;gap:12px;min-width:0}.mark{display:grid;place-items:center;width:38px;height:38px;border-radius:14px;background:linear-gradient(135deg,var(--teal),#88bd80);color:#fff;font-weight:900;box-shadow:0 14px 28px rgba(22,132,111,.24);flex:0 0 auto}.brand strong{display:block;color:#163b35;font-size:15px;font-weight:900;line-height:1.2}.brand small{display:block;color:var(--muted);font-size:11.5px;line-height:1.4}.global-nav{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}.nav-label{color:var(--muted);font-size:12px;font-weight:900;margin-right:4px;white-space:nowrap}.nav-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#36524c;padding:7px 8px;font-size:12.5px;font-weight:900;cursor:pointer;white-space:nowrap;transition:.18s}.nav-tab:hover{color:var(--teal);background:rgba(22,132,111,.06);border-radius:10px}.nav-tab.active{color:var(--teal);border-bottom-color:var(--teal)}.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.chip{display:inline-flex;align-items:center;min-height:32px;padding:7px 12px;border-radius:999px;border:1px solid rgba(213,139,42,.24);background:rgba(255,242,212,.82);color:#8b5b19;font-size:11.5px;font-weight:900;white-space:nowrap}.help-btn,.stage-help-btn{appearance:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid rgba(22,132,111,.18);background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.95),rgba(237,246,241,.72));color:var(--teal);font-weight:900;box-shadow:0 8px 18px rgba(32,56,51,.08);cursor:pointer}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:8px 14px;border-radius:999px;border:1px solid rgba(22,132,111,.22);background:#fff;color:var(--teal);font-size:12.5px;font-weight:900;cursor:pointer;transition:all .2s;text-decoration:none;white-space:nowrap}.btn:hover{background:#edf6f1;border-color:var(--teal);transform:translateY(-1px)}.btn.primary{border-color:transparent;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;box-shadow:var(--shadow-btn)}.btn.ai{background:rgba(22,132,111,.08);color:var(--teal);border-color:rgba(22,132,111,.2)}.btn.ghost{background:rgba(255,253,248,.72)}.workbench{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;min-height:0;overflow:hidden;transition:grid-template-columns .22s}.app.agent-collapsed .workbench{grid-template-columns:56px minmax(0,1fr)}.chat-panel,.stage{border:1px solid rgba(22,132,111,.15);border-radius:var(--radius-lg);background:rgba(255,253,248,.86);box-shadow:var(--shadow-card);backdrop-filter:blur(14px);min-width:0;overflow:hidden;height:100%;min-height:0}.chat-panel{display:grid;grid-template-rows:auto auto minmax(0,1fr)}.app.agent-collapsed .chat-panel{display:block;cursor:pointer}.collapse-tab{display:none;height:100%;align-items:center;justify-content:center;padding:14px 0;color:#fff;background:linear-gradient(180deg,#183e37,#0f332d);font-weight:900;letter-spacing:.08em;writing-mode:vertical-rl;text-orientation:mixed}.app.agent-collapsed .collapse-tab{display:flex}.app.agent-collapsed .chat-head,.app.agent-collapsed .chat-status,.app.agent-collapsed .chat-stream{display:none}.chat-head{padding:12px 14px;min-height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:linear-gradient(135deg,#fffdf8,#eff4e4)}.chat-head b{color:#163b35;font-size:18px}.toggle-agent{border:1px solid rgba(22,132,111,.2);background:#fff;color:var(--teal);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:900;cursor:pointer}.chat-status{padding:9px 12px;border-bottom:1px solid rgba(22,132,111,.1);background:rgba(255,253,248,.72)}.context-line{color:#365951;font-size:12.5px;font-weight:800;line-height:1.5}.context-line strong{color:#163b35}.chat-stream{padding:14px;display:grid;gap:12px;overflow:auto;background:linear-gradient(135deg,rgba(255,255,255,.44),transparent),repeating-linear-gradient(135deg,rgba(22,132,111,.028) 0 1px,transparent 1px 14px)}.msg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;max-width:100%;animation:rise .26s ease both}.msg.teacher{grid-template-columns:minmax(0,1fr);justify-items:end}.avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:13px;background:linear-gradient(135deg,var(--teal),#88bd80);color:#fff;font-weight:900;font-size:12px;box-shadow:0 8px 18px rgba(22,132,111,.18)}.bubble-wrap{display:grid;gap:6px;min-width:0}.speaker{font-size:11px;color:var(--muted);font-weight:900}.bubble{width:fit-content;max-width:min(720px,100%);padding:11px 13px;border-radius:18px;border:1px solid rgba(22,132,111,.13);background:#fff;color:#2e5a53;font-size:13px;line-height:1.65;box-shadow:0 4px 10px rgba(32,56,51,.05);overflow-wrap:anywhere}.msg.teacher .bubble{background:linear-gradient(135deg,#e5f7f1,#eaf6f2);border-color:rgba(22,132,111,.2)}.inline-card{margin-top:6px;width:min(100%,720px);border:1px solid rgba(22,132,111,.14);border-radius:18px;background:linear-gradient(160deg,rgba(245,255,250,.97),rgba(255,252,244,.96));box-shadow:0 8px 20px rgba(32,56,51,.06);padding:12px}.inline-card h4{margin:0 0 8px;color:#163b35;font-size:13.5px}.inline-card ul{margin:0;padding-left:18px;color:#365951;font-size:12.5px;line-height:1.7}.inline-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.inline-actions button{border:1px solid rgba(22,132,111,.18);background:#fff;border-radius:999px;color:#1c6257;font-size:12px;font-weight:900;padding:6px 10px;cursor:pointer}.inline-actions button:first-child{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;border-color:transparent}.stage{display:grid;grid-template-rows:auto minmax(0,1fr)}.stage-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.72)}.stage-head h2{margin:0;color:#163b35;font-size:18px;font-weight:500}.stage-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}.component-grid{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start;overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-gutter:stable}.component{border:1px solid rgba(22,132,111,.15);border-radius:var(--radius);background:rgba(255,253,248,.9);box-shadow:var(--shadow-soft);padding:14px;min-width:0;transition:.2s;animation:rise .28s ease both}.component:hover{border-color:rgba(22,132,111,.28);box-shadow:0 18px 45px rgba(32,56,51,.1);transform:translateY(-1px)}.component.featured{grid-column:1/-1;border-color:rgba(22,132,111,.34);background:linear-gradient(160deg,rgba(245,255,250,.98),rgba(255,252,244,.96))}.component.collapsed-extra{display:none}.show-extra .component.collapsed-extra{display:block}.component-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:9px}.component h3{margin:3px 0 0;color:#163b35;font-size:15px;font-weight:900;line-height:1.35}.component p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}.pill{display:inline-flex;align-items:center;min-height:22px;padding:4px 10px;border-radius:999px;background:#edf6f1;color:var(--teal);border:1px solid rgba(22,132,111,.18);font-size:11px;font-weight:900;white-space:nowrap}.pill.warn,.pill.wait{background:#fff2d4;color:#8b5b19;border-color:rgba(213,139,42,.25)}.pill.blue{background:#edf3f7;color:var(--blue);border-color:rgba(75,138,163,.22)}.pill.off{background:#f0f0ec;color:var(--muted);border-color:var(--line)}.list{display:grid;gap:8px;margin:12px 0 0}.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid rgba(22,132,111,.12);border-radius:16px;background:#fff}.row strong{display:block;color:#163b35;font-size:13px}.row small{color:var(--muted);font-size:11.5px;line-height:1.5}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box{border:1px solid rgba(22,132,111,.14);border-radius:18px;background:#fffef9;padding:13px}.box.candidate{border-color:rgba(213,139,42,.25);background:linear-gradient(135deg,rgba(255,251,236,.97),rgba(255,253,248,.97))}.box strong{display:block;margin-bottom:6px;color:#163b35;font-size:13px}.component-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.progress{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.step{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid rgba(22,132,111,.16);background:#fff;color:#31584f;font-size:12px;font-weight:800}.step.active{background:#183e37;color:#fff;border-color:#183e37}.contract{margin:12px 0 0;max-height:240px;overflow:auto;border:1px solid rgba(22,132,111,.14);border-radius:18px;background:#fffef9;padding:14px;color:#25463f;font:12px/1.55 "Cascadia Mono","Consolas",monospace}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.resource{padding:12px;border:1px solid var(--line);border-radius:16px;background:#fff}.resource strong{display:block;color:#163b35;font-size:13px;margin-bottom:5px}.extra-toggle{grid-column:1/-1;display:flex;justify-content:center;padding:4px 0}.composer{border:1px solid rgba(255,255,255,.72);border-radius:24px;background:rgba(255,253,248,.86);box-shadow:0 18px 44px rgba(32,56,51,.08);backdrop-filter:blur(16px);padding:10px;z-index:5}.compose-box{border:1px solid rgba(22,132,111,.18);border-radius:20px;background:#fffdf8;box-shadow:0 6px 18px rgba(32,56,51,.06);overflow:hidden}.composer textarea{display:block;width:100%;min-height:44px;max-height:112px;resize:vertical;border:0;background:transparent;color:var(--ink);outline:0;padding:13px 14px 4px;font-size:13px;line-height:1.5}.upload-strip{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 8px}.file-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;border:1px solid rgba(22,132,111,.16);background:#f7fbf8;color:#31584f;font-size:11.5px;font-weight:800}.file-chip button{border:0;background:transparent;color:var(--muted);cursor:pointer}.quick-prompt-row{display:flex;gap:7px;flex-wrap:wrap;padding:0 12px 9px}.quick-prompt{border:1px solid rgba(22,132,111,.16);background:#fff;border-radius:999px;color:#1c6257;font-size:12px;font-weight:800;padding:6px 10px;cursor:pointer}.compose-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 9px 9px 10px;border-top:1px solid rgba(22,132,111,.1);background:linear-gradient(90deg,rgba(237,246,241,.7),rgba(255,253,248,.9))}.compose-left,.compose-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.upload-btn,.send-icon-btn{display:grid;place-items:center;border:1px solid rgba(22,132,111,.2);border-radius:14px;background:#fff;color:var(--teal);font-weight:900;cursor:pointer}.upload-btn{width:34px;height:34px;font-size:20px}.send-icon-btn{width:38px;height:34px;border-color:transparent;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;box-shadow:0 6px 14px rgba(22,132,111,.24)}.settings-panel{display:none;border-top:1px solid rgba(22,132,111,.1);padding:9px 10px;background:rgba(247,251,248,.75)}.settings-panel.show{display:flex;flex-wrap:wrap;gap:8px}.mode-switch{display:flex;gap:4px;padding:3px;border:1px solid rgba(22,132,111,.18);border-radius:999px;background:#fff}.mode-switch button{border:0;border-radius:999px;background:transparent;color:#31584f;font-size:12px;font-weight:900;padding:6px 9px;cursor:pointer}.mode-switch button.active{background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff}.select-pill{display:flex;align-items:center;gap:5px;border:1px solid rgba(22,132,111,.18);border-radius:999px;background:#fff;color:#31584f;padding:5px 9px;font-size:12px;font-weight:900}.select-pill span{color:var(--teal)}.select-pill select{border:0;background:transparent;color:#31584f;font-weight:900;outline:0;font-size:12px}.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,43,38,.28);z-index:20}.modal.show{display:flex}.help-card{width:min(760px,100%);max-height:82vh;overflow:auto;border:1px solid rgba(255,255,255,.76);border-radius:28px;background:rgba(255,253,248,.96);box-shadow:var(--shadow);padding:22px}.help-card h2{margin:0 0 12px;color:#163b35;font-size:22px;font-weight:500}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.help-sec{border:1px solid rgba(22,132,111,.13);border-radius:18px;background:#fff;padding:14px}.help-sec h3{margin:0 0 8px;color:var(--teal);font-size:14px}.help-sec p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}.modal-actions{display:flex;justify-content:flex-end;margin-top:14px}.toast{position:fixed;right:24px;bottom:24px;max-width:360px;padding:14px 18px;border-radius:18px;background:#173c35;color:#fff;box-shadow:var(--shadow);opacity:0;transform:translateY(12px);pointer-events:none;transition:.22s;font-weight:700;font-size:14px;z-index:1000}.toast.show{opacity:1;transform:none}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:1180px){.topbar{grid-template-columns:1fr}.global-nav{justify-content:flex-start;overflow:auto}.workbench{grid-template-columns:310px minmax(0,1fr)}.component-grid{grid-template-columns:1fr}.resource-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){html,body{overflow:auto;height:auto}.app{height:auto;min-height:100vh;overflow:visible}.workbench,.app.agent-collapsed .workbench{grid-template-columns:1fr}.chat-panel,.stage{height:auto;min-height:auto}.component-grid{overflow:visible}.chat-stream{max-height:330px}.resource-grid,.two,.help-grid{grid-template-columns:1fr}.composer{position:sticky;bottom:10px}.compose-bottom{align-items:flex-start;flex-direction:column}.compose-right{align-self:flex-end}}
+.debug-only{display:none!important}body.debug-mode .debug-only{display:block!important}</style>
+<style id="064D5-agent-input-cleanup">
+  .upload-strip:empty,
+  .quick-prompt-row:empty {
+    display: none !important;
+    padding: 0 !important;
+  }
+</style>
+<link rel="stylesheet" href="./workbench_compact_card_layout_v1.css">
+<link rel="stylesheet" href="./workbench_compact_review_layout_v1.css">
+<link rel="stylesheet" href="./workbench_chat_avatar_v2.css">
+<link rel="stylesheet" href="./workbench_user_system_v1.css">
+<link rel="stylesheet" href="./workbench_real_ai_status_v1.css">
+<link rel="stylesheet" href="./workbench_session_manager_v1.css">
+<link rel="stylesheet" href="./workbench_thinking_animation_v1.css">
+<link rel="stylesheet" href="./workbench_markdown_output_v1.css">
+<link rel="stylesheet" href="./workbench_focus_agent_action_063B.css">
+<link rel="stylesheet" href="./workbench_run_trace_panel_069C.css">
+<link rel="stylesheet" href="./workbench_context_stage_collapse_069D.css">
+<link rel="stylesheet" href="./workbench_runtime_preview_bridge_069E.css">
+<link rel="stylesheet" href="./workbench_runtime_preview_smoke_069F.css">
+<script>
+const __xiaobeiStoredAiMode = window.localStorage && window.localStorage.getItem("xiaobei_ai_mode");
+window.XIAOBEI_WORKBENCH_AI_MODE = ["preview", "local_preview"].includes(__xiaobeiStoredAiMode) ? "preview" : "real_candidate";
+if (window.localStorage && __xiaobeiStoredAiMode !== "preview" && __xiaobeiStoredAiMode !== "local_preview") {
+  window.localStorage.setItem("xiaobei_ai_mode", "real_candidate");
+}
+window.XIAOBEI_ENABLE_REAL_CANDIDATE_MODE = function(){
+  if (window.localStorage) window.localStorage.setItem("xiaobei_ai_mode", "real_candidate");
+  window.XIAOBEI_WORKBENCH_AI_MODE = "real_candidate";
+  return "real candidate mode enabled";
+};
+window.XIAOBEI_DISABLE_REAL_CANDIDATE_MODE = function(){
+  if (window.localStorage) window.localStorage.setItem("xiaobei_ai_mode", "preview");
+  window.XIAOBEI_WORKBENCH_AI_MODE = "preview";
+  return "preview mode enabled";
+};
+</script>
+<style id="xiaobei-layout-mode-style">
+      .layout-mode-switch{display:flex;align-items:center;gap:5px;margin-left:8px;padding-left:8px;border-left:1px solid rgba(22,132,111,.14);white-space:nowrap;}
+      .layout-mode-label{font-size:12px;color:#6d817b;font-weight:900;margin-right:2px;}
+      .layout-mode-btn{border:1px solid rgba(22,132,111,.18);background:rgba(255,255,255,.72);color:#28584f;border-radius:999px;padding:6px 8px;font-size:11.5px;font-weight:900;cursor:pointer;line-height:1;}
+      .layout-mode-btn.active{background:#123f37;color:#fff;border-color:#123f37;}
+      .layout-note{display:none;margin:0 14px 8px;padding:8px 10px;border:1px solid rgba(22,132,111,.12);background:rgba(246,251,248,.82);color:#536b63;font-size:12.5px;line-height:1.5;border-radius:12px;}
+      .layout-node-strip{display:none;grid-column:1/-1;border:1px solid rgba(22,132,111,.15);border-radius:14px;background:rgba(255,253,248,.92);padding:10px;box-shadow:0 8px 20px rgba(32,56,51,.05);}
+      .layout-node-strip h3{margin:0 0 8px;color:#173e36;font-size:14px;}
+      .layout-node-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+      .layout-node{border:1px solid rgba(22,132,111,.13);background:#fff;border-radius:12px;padding:9px;min-height:64px;}
+      .layout-node strong{display:block;color:#173e36;font-size:12.5px;margin-bottom:4px;}
+      .layout-node small{display:block;color:#536b63;font-size:11.5px;line-height:1.4;}
+      .layout-node.block{border-color:rgba(197,139,37,.26);background:rgba(255,247,228,.86);}
+      .layout-mode-A .workbench{grid-template-columns:minmax(280px,320px) minmax(0,1fr);}
+      .layout-mode-A .component-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+      .layout-mode-A .component{padding:12px;border-radius:16px;}
+      .layout-mode-A .stage-head h2::after{content:" ? 左右结构";font-size:12px;color:#6d817b;font-weight:700;}
+      .layout-mode-B .workbench{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);}
+      .layout-mode-B .chat-panel{height:auto;min-height:0;display:grid;grid-template-rows:auto auto;}
+      .layout-mode-B .chat-stream{display:none;}
+      .layout-mode-B .chat-head{min-height:44px;padding:9px 14px;}
+      .layout-mode-B .chat-status{padding:8px 14px;}
+      .layout-mode-B .component-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px;}
+      .layout-mode-B .component.featured{grid-column:auto;}
+      .layout-mode-B .component{padding:11px;border-radius:14px;}
+      .layout-mode-B .composer textarea{min-height:34px;max-height:70px;padding-top:9px;}
+      .layout-mode-B .upload-strip,.layout-mode-B .quick-prompt-row{display:none;}
+      .layout-mode-B .layout-note{display:block;}
+      .layout-mode-B .stage-head h2::after{content:" ? 全宽主工作台";font-size:12px;color:#6d817b;font-weight:700;}
+      .layout-mode-C .workbench{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);}
+      .layout-mode-C .chat-panel{height:auto;min-height:0;display:grid;grid-template-rows:auto;}
+      .layout-mode-C .chat-head{min-height:42px;padding:8px 14px;}
+      .layout-mode-C .chat-status,.layout-mode-C .chat-stream{display:none;}
+      .layout-mode-C .component-grid{grid-template-columns:minmax(0,1fr) minmax(300px,34%);gap:9px;padding:12px;}
+      .layout-mode-C .layout-node-strip{display:block;}
+      .layout-mode-C .component{padding:11px;border-radius:14px;}
+      .layout-mode-C .component.featured{grid-column:1;}
+      .layout-mode-C [data-card="packagePreview"],.layout-mode-C [data-card="packageCheck"],.layout-mode-C [data-card="downloadPackage"]{grid-column:1;}
+      .layout-mode-C [data-card="candidate"],.layout-mode-C [data-card="taskSheet"],.layout-mode-C [data-card="impact"],.layout-mode-C [data-card="resources"]{grid-column:2;}
+      .layout-mode-C .stage-head h2::after{content:" ? 任务流中心";font-size:12px;color:#6d817b;font-weight:700;}
+      @media(max-width:1180px){.layout-node-list{grid-template-columns:repeat(3,minmax(0,1fr));}.layout-mode-B .component-grid,.layout-mode-C .component-grid{grid-template-columns:1fr;}.layout-mode-C [data-card]{grid-column:auto!important;}}
+      @media(max-width:900px){.layout-mode-switch{order:10;width:100%;overflow:auto;padding-left:0;border-left:0}.layout-mode-B .chat-stream,.layout-mode-C .chat-stream{display:none}.layout-node-list{grid-template-columns:1fr;}}
+    </style><style id="xiaobei-candidate-decision-style">
+      .candidate-decision-note{margin-top:12px;padding:10px 12px;border:1px solid rgba(29,139,112,.22);border-radius:14px;background:linear-gradient(135deg,rgba(232,250,244,.96),rgba(255,251,237,.86));color:#174d42;font-size:13px;line-height:1.55;}
+      .candidate-decision-note.discard{border-color:rgba(174,125,35,.25);background:linear-gradient(135deg,rgba(255,248,232,.96),rgba(247,252,248,.9));}
+      .candidate-decision-note.revise{border-color:rgba(59,130,246,.2);background:linear-gradient(135deg,rgba(236,246,255,.92),rgba(247,252,248,.9));}
+      .component.decision-accepted{box-shadow:0 0 0 1px rgba(29,139,112,.22),0 14px 34px rgba(25,86,72,.08);}
+      .component.decision-discarded{opacity:.82;}
+      .component .btn[disabled]{opacity:.55;cursor:not-allowed;}
+    </style><style id="xiaobeiIssueCaptureStyles">
+      .xb-issue-trigger{align-self:flex-start;justify-self:start;width:auto;border:1px solid rgba(213,139,42,.28);background:#fff8e8;color:#8b5b19;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:900;cursor:pointer}
+      .xb-issue-trigger:hover{background:#fff1cf}
+      .msg.teacher .xb-issue-trigger{display:none!important}
+      .xb-issue-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(20,43,38,.28);z-index:50}
+      .xb-issue-modal.show{display:flex}
+      .xb-issue-panel{width:min(720px,100%);max-height:86vh;overflow:auto;border:1px solid rgba(255,255,255,.8);border-radius:22px;background:#fffdf8;box-shadow:0 28px 70px rgba(32,56,51,.2);padding:18px}
+      .xb-issue-panel h3{margin:0 0 8px;color:#163b35;font-size:18px}
+      .xb-issue-panel p{margin:0 0 12px;color:#5c716b;font-size:12.5px;line-height:1.6}
+      .xb-issue-type-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+      .xb-issue-type-grid button{border:1px solid rgba(22,132,111,.16);background:#fff;color:#31584f;border-radius:10px;padding:8px 10px;text-align:left;font-size:12px;font-weight:900;cursor:pointer}
+      .xb-issue-type-grid button.active{background:#e9f6f1;border-color:#16846f;color:#0e6959}
+      .xb-issue-note{width:100%;min-height:74px;border:1px solid rgba(22,132,111,.18);border-radius:12px;background:#fff;padding:10px;color:#25463f;resize:vertical}
+      .xb-issue-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+      .xb-issue-json{width:100%;height:160px;margin-top:12px;border:1px solid rgba(22,132,111,.16);border-radius:12px;background:#f8fbf8;color:#25463f;font:11px/1.5 Consolas,monospace;padding:10px}
+      @media(max-width:700px){.xb-issue-type-grid{grid-template-columns:1fr}}
+    </style><style id="xiaobei-preview-sync-style">
+      .preview-sync-card{border-color:rgba(29,139,112,.18)!important;background:linear-gradient(135deg,rgba(255,253,248,.98),rgba(239,250,245,.9));}
+      .preview-sync-note{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:rgba(232,250,244,.86);color:#184f44;font-size:13px;line-height:1.55;}
+      .preview-sync-muted{color:#6b8179;font-size:12px;}
+    </style><style id="xiaobei-package-gate-style">
+      .package-gate-card{border-color:rgba(174,125,35,.25)!important;background:linear-gradient(135deg,rgba(255,253,248,.98),rgba(255,247,230,.86));}
+      .package-gate-summary{margin:10px 0 12px;padding:12px 14px;border-radius:16px;background:rgba(255,245,219,.86);color:#654414;font-size:13px;line-height:1.55;}
+      .package-gate-next{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(232,250,244,.86);color:#184f44;font-size:13px;line-height:1.55;}
+    </style><style id="xiaobei-ui-mode-switch-style">
+      .ui-mode-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 10px;padding:6px 0;border-top:1px solid rgba(22,132,111,.1);border-bottom:1px solid rgba(22,132,111,.1);}
+      .ui-mode-label{font-size:12px;color:#536b63;white-space:nowrap;}
+      .ui-mode-tabs{display:flex;gap:4px;flex-wrap:wrap;}
+      .ui-mode-tab{border:1px solid rgba(22,132,111,.18);background:#fff;color:#1a5b50;border-radius:999px;padding:5px 9px;font-size:12px;line-height:1;cursor:pointer;}
+      .ui-mode-tab.active{background:#123f37;color:#fff;border-color:#123f37;}
+      .ui-mode-body{margin-top:8px;}
+      .ui-status-table{width:100%;border-collapse:collapse;font-size:13px;background:rgba(255,255,255,.7);}
+      .ui-status-table th,.ui-status-table td{padding:8px 9px;border-bottom:1px solid rgba(22,132,111,.12);text-align:left;vertical-align:middle;}
+      .ui-status-table th{font-size:12px;color:#536b63;font-weight:600;background:rgba(240,249,244,.68);}
+      .ui-status-action{font-size:12px;color:#157565;font-weight:700;white-space:nowrap;}
+      .ui-task-list{display:grid;gap:7px;margin:0;padding:0;list-style:none;}
+      .ui-task-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(22,132,111,.11);}
+      .ui-task-no{font-size:16px;color:#1b6a5e;font-weight:800;}
+      .ui-task-title{font-size:13px;font-weight:800;color:#173e36;}
+      .ui-task-meta{font-size:12px;color:#536b63;margin-top:2px;}
+      .ui-task-state{font-size:12px;white-space:nowrap;color:#1a5b50;}
+      .ui-task-state.block{color:#9b5b14;font-weight:800;}
+      .ui-flow-note{margin-top:9px;padding:9px 10px;background:rgba(255,247,228,.86);border:1px solid rgba(197,139,37,.18);font-size:13px;line-height:1.55;color:#5d461a;}
+      .ui-decision-box{border:1px solid rgba(22,132,111,.16);background:rgba(255,255,255,.72);padding:10px 12px;}
+      .ui-decision-title{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(22,132,111,.12);padding-bottom:8px;margin-bottom:8px;}
+      .ui-decision-title h4{margin:0;font-size:15px;color:#173e36;}
+      .ui-decision-lines{display:grid;gap:6px;margin:0 0 10px;padding:0;list-style:none;font-size:13px;}
+      .ui-decision-lines li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(22,132,111,.12);padding-bottom:5px;}
+      .ui-decision-result{padding:9px 10px;background:rgba(255,247,228,.9);border-left:3px solid #c58b25;font-size:13px;line-height:1.55;color:#5d461a;}
+      .ui-mode-shared-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;}
+      .ui-mode-note{font-size:12px;color:#536b63;margin-top:7px;line-height:1.5;}
+      @media(max-width:900px){.ui-mode-bar{align-items:flex-start;flex-direction:column}.ui-task-row{grid-template-columns:28px minmax(0,1fr)}.ui-task-state{grid-column:2}.ui-status-table th:nth-child(3),.ui-status-table td:nth-child(3){display:none}}
+    </style><style id="xiaobei-package-preview-style">
+      .package-preview-card{border-color:rgba(29,139,112,.2)!important;background:linear-gradient(135deg,rgba(255,253,248,.98),rgba(239,250,245,.9));}
+      .package-preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px;}
+      .package-preview-item{padding:10px;border:1px solid rgba(29,139,112,.13);border-radius:10px;background:rgba(255,255,255,.74);}
+      .package-preview-item h4{margin:0 0 5px;font-size:13px;color:#173e36;}
+      .package-preview-item p{margin:0;color:#536b63;font-size:12.5px;line-height:1.5;}
+      .package-preview-status{margin-top:8px;padding:9px 10px;border-radius:10px;background:rgba(255,245,219,.86);color:#654414;font-size:12.5px;line-height:1.5;}
+      .docx-preview-group{grid-column:1/-1;margin-top:10px;padding:10px;border:1px solid rgba(75,138,163,.18);border-radius:10px;background:rgba(247,252,252,.82);}
+      .docx-preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:7px;}
+      .docx-preview-head h4{margin:3px 0 0;font-size:14px;color:#173e36;}
+      .docx-preview-note{margin:0 0 8px!important;color:#536b63;font-size:12.5px;line-height:1.5;}
+      .docx-preview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+      .docx-preview-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px;border:1px solid rgba(22,132,111,.12);border-radius:10px;background:#fff;}
+      .docx-preview-item h4{margin:0 0 4px;font-size:13px;color:#173e36;}
+      .docx-preview-item p{margin:0 0 6px!important;color:#536b63;font-size:12px;line-height:1.45;}
+      @media(max-width:900px){.package-preview-grid,.docx-preview-list{grid-template-columns:1fr;}.docx-preview-item{grid-template-columns:1fr;}}
+    </style><style id="xiaobei-export-confirm-style">
+      .export-confirm-card{border-color:rgba(213,139,42,.25)!important;background:linear-gradient(135deg,rgba(255,253,248,.98),rgba(255,246,222,.88));}
+      .export-confirm-list{display:grid;gap:0;margin:8px 0;border-top:1px solid rgba(22,132,111,.12);}
+      .export-confirm-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 2px;border:0;border-bottom:1px solid rgba(22,132,111,.1);border-radius:0;background:transparent;}
+      .export-confirm-row strong{display:block;color:#173e36;font-size:13px;}
+      .export-confirm-row small{display:block;color:#536b63;font-size:12px;line-height:1.5;margin-top:2px;}
+      .export-confirm-note{margin-top:8px;padding:8px 10px;border-radius:8px;background:rgba(255,245,219,.9);color:#654414;font-size:13px;line-height:1.6;}
+    </style><style id="xiaobei-0952f-r4-runtime-interaction-style">
+      [data-0952f-r4-summary]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+      [data-0952f-r4-summary] .row{display:block;min-height:58px;border-radius:14px}
+      [data-0952f-r4-summary] strong{font-size:18px}
+      [data-0952f-r4-summary] small{display:block;margin-top:2px}
+      .0952f-r4-priority-strip{display:grid;gap:8px;margin:10px 0 12px;padding:10px;border:1px solid rgba(213,139,42,.2);border-radius:16px;background:#fff8eb}
+      .0952f-r4-priority-chip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:start;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid rgba(213,139,42,.18)}
+      .0952f-r4-priority-chip span{font-weight:900;color:#68481b}
+      .0952f-r4-card-group{margin-top:10px;border:1px solid rgba(22,132,111,.13);border-radius:16px;background:rgba(255,253,248,.82);overflow:hidden}
+      .0952f-r4-card-group>summary{cursor:pointer;padding:10px 12px;font-weight:900;color:#163b35;background:rgba(237,246,241,.66)}
+      .0952f-r4-card-group .list{margin:0;padding:10px}
+      .0952f-r4-card-group .component{box-shadow:none;margin-bottom:10px}
+      .0952f-r4-primary-actions .btn.primary{background:#4a4033!important;color:#fff!important}
+      .0952f-r4-more-actions{margin-top:8px}
+      .0952f-r4-more-actions summary{cursor:pointer;color:#7a6a55;font-size:12px;font-weight:900}
+      .0952f-r4-priority-reason{margin-top:8px!important;color:#7a5636!important}
+      .provider-candidate-patch-0952g-r1{margin:12px 0;padding:12px;border-radius:16px;border:1px solid rgba(33,116,91,.24);background:#f4fbf7}
+      .provider-candidate-patch-0952g-r1 h4{margin:3px 0 0;font-size:15px;color:#163b35}
+      .provider-candidate-patch-0952g-r1 .row{background:#fff}
+      @media(max-width:1100px){[data-0952f-r4-summary]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style></head>
+<body>
+<div class="app left-chat-layout focus-workspace-layout" id="app" data-layout="left-chat-right-cards">
+  <header class="topbar"><div class="brand"><div class="mark">备</div><div><strong>小备工作台</strong><small>智绘教育 · B 方案 AI 主角预览</small></div></div><div class="current-doc-summary" data-task-list-top-slot="0980A_R1" aria-label="任务列表"><div class="current-doc-title-row"><h1>《足球微缩模型》</h1><span>四年级 · 美术 · 大单元概要</span><em>备课中</em><em>结果待确认</em></div><nav class="global-nav current-doc-tabs" aria-label="任务列表"><button class="nav-tab active" data-open="tasks">任务列表</button><button class="nav-tab" data-open="docs">教案文档</button><button class="nav-tab" data-open="package">学生任务单</button><button class="nav-tab" data-open="evaluation">评价量规</button><button class="nav-tab" data-open="resources">课件提纲</button><div class="layout-mode-switch debug-only" id="layoutModeSwitch" aria-label="布局模式" aria-hidden="true"><span class="layout-mode-label">布局模式</span><button class="layout-mode-btn" data-layout-mode="A" title="小备控制区 + 主工作区">A 左右结构</button><button class="layout-mode-btn active" data-layout-mode="B" title="顶部控制条 + 全宽主舞台">B 全宽工作台</button><button class="layout-mode-btn" data-layout-mode="C" title="任务节点为核心，详情按需展开">C 任务流中心</button></div></nav></div><div class="top-actions"><button id="xbAiStatusPill" class="xb-ai-status-pill" type="button" data-state="connecting"><span class="xb-ai-status-dot"></span><span data-ai-status-label="">小备：正在连接</span></button><span class="chip" data-workbench-task-status="0980A">当前：等待任务</span><div class="wb-user-system" data-workbench-user-system="">
+      <button class="wb-user-pill" type="button" data-user-toggle="" aria-expanded="false">
+        <span class="wb-user-avatar avatar-has-image" style="background-image:url('./assets/teacher-avatars/teacher-avatar-01.webp');--user-avatar-accent:#3c5551;--user-avatar-soft:#7b6240;"></span>
+        <span class="wb-user-pill-copy"><strong data-user-name="">徐涛老师</strong><small data-user-meta="">三年级·美术</small></span>
+      </button>
+      <div class="wb-user-menu" data-user-menu="">
+        <div class="wb-user-card">
+          <span class="wb-user-avatar avatar-has-image" style="background-image:url('./assets/teacher-avatars/teacher-avatar-01.webp');--user-avatar-accent:#3c5551;--user-avatar-soft:#7b6240;"></span>
+          <div><strong>徐涛老师</strong><small>本地预览资料</small></div>
+        </div>
+        <div class="wb-user-field-grid">
+          <div class="wb-user-field-row"><span>学校</span><span>雕庄中心小学</span></div>
+          <div class="wb-user-field-row"><span>学科</span><span>美术</span></div>
+          <div class="wb-user-field-row"><span>年级</span><span>三年级</span></div>
+          <div class="wb-user-field-row"><span>班级</span><span>三年级5个班 · 四年级5个班</span></div>
+          <div class="wb-user-field-row"><span>课表</span><span>18 条课表</span></div>
+          <div class="wb-user-field-row"><span>飞书</span><span>已连接·飞书真实课表</span></div>
+          <div class="wb-user-field-row"><span>来源</span><span>飞书课表</span></div>
+          <div class="wb-user-field-row"><span>小备</span><span>先建议再生成</span></div>
+        </div>
+        <div class="wb-user-actions">
+          <a href="../profile.html">打开用户中心</a>
+          <button type="button" data-user-sync-feishu="">同步飞书资料</button>
+          <button type="button" data-user-refresh="">刷新资料</button>
+          <button type="button" data-user-preview="">使用预览账号</button>
+        </div>
+      </div>
+    </div><button class="help-btn" id="helpBtn">?</button><button class="btn ghost">预览</button><button class="btn primary">成果包预览</button></div></header>
+  <main class="workbench xb-right-workspace">
+    <section class="chat-panel xb-left-chat-panel"><button class="collapse-tab" id="expandAgent">小备</button><div class="chat-head"><div class="xb-head-identity"><div class="xb-head-avatar"><img src="assets/assistant-roles/xiaobei-avatar-20260504.png" alt="小备头像"></div><div class="xb-head-copy"><div class="xb-name-row"><b>小备</b><span class="xb-live-pill">在线</span></div><small>美术备课助理</small><em>当前：足球微缩模型概要待确认</em></div></div><div class="xb-head-actions"><button class="xb-head-action" type="button" title="新开会话" data-xb-new-session="">+</button><div class="xb-head-session-slot has-session-manager" aria-label="备课会话"><div class="wb-session-manager" aria-label="备课会话管理" data-wb-session-bound="true">
+      <div class="wb-session-controls">
+        <button class="wb-session-new" type="button" data-wb-new-session="" title="新开一个备课会话">新开会话</button>
+        <button class="wb-session-current" type="button" data-wb-session-toggle="" aria-expanded="false">
+          <span>新备课会话</span>
+          <i aria-hidden="true">⌄</i>
+        </button>
+      </div>
+      <div class="wb-session-menu" data-wb-session-menu="" hidden="">
+        <header>
+          <strong>备课会话</strong>
+          <small>徐涛老师 · 按浏览器保存</small>
+        </header>
+        <div class="wb-session-list">
+          
+          <div class="wb-session-row active" data-wb-session-row="wb_yk5q53_blank_start">
+            <button class="wb-session-item" type="button" data-wb-open-session="wb_yk5q53_blank_start">
+              <strong>新备课会话</strong>
+              <span>等待选择课题</span>
+              <small>三年级美术 · 06/07 11:00</small>
+            </button>
+            <button class="wb-session-more" type="button" title="会话设置" aria-label="会话设置" data-wb-session-more="wb_yk5q53_blank_start">···</button>
+            
+          </div>
+        
+          <div class="wb-session-row" data-wb-session-row="wb_yk5q53_art_festival_football">
+            <button class="wb-session-item" type="button" data-wb-open-session="wb_yk5q53_art_festival_football">
+              <strong>创艺节足球主题方案</strong>
+              <span>文案待导出</span>
+              <small>校级方案 · 06/07 11:00</small>
+            </button>
+            <button class="wb-session-more" type="button" title="会话设置" aria-label="会话设置" data-wb-session-more="wb_yk5q53_art_festival_football">···</button>
+            
+          </div>
+        
+          <div class="wb-session-row" data-wb-session-row="wb_yk5q53_footprint_unit">
+            <button class="wb-session-item" type="button" data-wb-open-session="wb_yk5q53_footprint_unit">
+              <strong>足下生辉单元</strong>
+              <span>等待生成草稿</span>
+              <small>大单元规划 · 06/07 11:00</small>
+            </button>
+            <button class="wb-session-more" type="button" title="会话设置" aria-label="会话设置" data-wb-session-more="wb_yk5q53_footprint_unit">···</button>
+            
+          </div>
+        
+        </div>
+      </div>
+    </div></div><button class="toggle-agent xb-head-action" id="collapseAgent" title="收起">←</button></div></div><section class="chat-status has-session-manager" aria-label="备课会话"></section><section class="ai-stage-nav" id="aiStageNav" data-stage-nav-panel="069D" data-expanded="false" data-auto-attention="false" aria-label="小备阶段导航"><button class="ai-stage-toggle" type="button" data-stage-nav-toggle="">阶段导航</button><div class="ai-stage-mini" data-stage-nav-mini=""><span class="stage-step active"><span class="step-dot"></span><span class="step-label">等待任务</span></span></div></section><section class="xb-run-trace-panel" id="xbRunTracePanel" data-run-trace-panel="069C" aria-label="小备执行轨迹" hidden=""></section><section class="xb-preview-smoke-panel debug-only" data-preview-smoke-panel="069F" data-smoke-active="false" aria-label="Preview smoke demo" hidden=""><div class="xb-preview-smoke-head"><strong>Preview Smoke</strong><span>仅用于检查前端映射，不会保存、不会写回、不会导出。</span></div><p>当前为 preview smoke demo · 不写入飞书 · 不写入数据库 · 不写入知识库 · 不启用正式评分 · 不真实导出 · 不接实时流式输出</p><div class="xb-preview-smoke-actions"><button type="button" data-preview-smoke-fixture="preview_ready">预览复核</button><button type="button" data-preview-smoke-fixture="blocked">安全阻断</button><button type="button" data-preview-smoke-fixture="needs_question">关键追问</button><button type="button" data-preview-smoke-fixture="needs_revision">候选返修</button><button type="button" data-preview-smoke-fixture="unsafe_true_flags">不安全标记</button></div><output data-preview-smoke-output="069F"></output></section><div class="chat-stream" id="chatStream"><div class="msg xb assistant" data-xb-message-role="assistant" data-xb-content-format="safe_markdown" data-xb-message-content="你可以从左侧告诉我想备哪一课、哪个单元，或先问某个年级有哪些课题。我会先生成结果预览，确认前不会进入最终成果包。" data-issue-capture-bound="true" data-issue-captured-at="2026-06-07T03:00:02.765Z" data-avatar-v2="ready"><div class="xb-avatar-stack xb-avatar-stack-assistant"><div class="xb-chat-avatar xb-chat-avatar-assistant xb-avatar-text-only">小备</div><span class="xb-avatar-name">小备</span></div><div class="bubble-wrap"><span class="speaker">小备</span><div class="bubble"><div class="wb-message-text"><p>你可以从左侧告诉我想备哪一课、哪个单元，或先问某个年级有哪些课题。我会先生成结果预览，确认前不会进入最终成果包。</p></div></div><button type="button" class="xb-issue-trigger">这次不对</button></div></div><div class="msg xb msg-0952f-r1 assistant" data-issue-capture-bound="true" data-issue-captured-at="2026-06-07T03:00:02.816Z" data-avatar-v2="ready"><div class="xb-avatar-stack xb-avatar-stack-assistant"><div class="xb-chat-avatar xb-chat-avatar-assistant xb-avatar-text-only">小备</div><span class="xb-avatar-name">小备</span></div><div class="bubble-wrap"><span class="speaker">小备</span><div class="bubble"><div class="wb-message-text"><p>我已把 0952B_R2 的真实 Agent 输出接入现有小备工作台右侧卡片区。当前是 prototype：不调用 provider、不写 memory、不写飞书、不导出、不 seal。</p></div></div><button type="button" class="xb-issue-trigger">这次不对</button></div></div><div class="msg xb msg-0952f-r1 assistant" data-issue-capture-bound="true" data-issue-captured-at="2026-06-07T03:00:02.816Z" data-avatar-v2="ready"><div class="xb-avatar-stack xb-avatar-stack-assistant"><div class="xb-chat-avatar xb-chat-avatar-assistant xb-avatar-text-only">小备</div><span class="xb-avatar-name">小备</span></div><div class="bubble-wrap"><span class="speaker">小备</span><div class="bubble"><div class="wb-message-text"><p>建议先确认：这个班三年级学生之前接触过中国画设色或水墨材料吗？如果没有，我会把矿物色介绍和操作步骤再降一点难度。</p></div></div><button type="button" class="xb-issue-trigger">这次不对</button></div></div></div><section class="composer xb-left-composer"><div class="compose-box"><textarea id="composer" aria-label="小备主输入框" placeholder="告诉小备你想怎么做……" data-xiaobei-enter-bound="true"></textarea><div class="upload-strip" id="uploadStrip"></div><div class="compose-bottom"><div class="compose-left"><button class="upload-btn" id="uploadBtn" title="投入材料">+</button><button class="btn ghost" id="settingsBtn">更多设置</button></div><div class="compose-right"><button class="send-icon-btn" id="sendBtn" data-xiaobei-send-bound="true">↑</button></div></div><div class="settings-panel" id="settingsPanel"><div class="mode-switch"><button class="active" data-mode="自由聊">自由聊</button><button data-mode="快速备课">快速备课</button><button data-mode="精良备课">精良备课</button></div><label class="select-pill"><span>小备</span><select id="agentRuntime"><option>快速小备</option><option>深度小备</option></select></label></div></div></section></section>
+    <div class="resize-handle" id="resizeHandle" title="拖拽调整小备和文档区宽度，双击收起小备"><div class="resize-handle-grip"><span></span><span></span><span></span></div></div><section class="stage doc-workspace"><div class="stage-head doc-workspace-head"><div><h2 id="stageTitle">当前任务</h2><p class="doc-workspace-meta" hidden=""></p></div><div class="stage-actions">
+      <section class="focus-prep-map focus-prep-map-head focus-stage-map" data-context-render-slot="0980A" data-render-slot-kind="secondary_menu_progress" aria-label="当前任务渲染区和进度条栏">
+        <div class="focus-render-slot-label"><strong>当前任务</strong><span>任务选择</span><em>从左侧告诉小备要备哪一课或先查看目录</em></div>
+        <div class="focus-map-track"><span class="focus-map-step done" data-status="done"><strong>任务理解</strong><em>已完成</em></span><span class="focus-map-step current" data-status="current"><strong>任务选择</strong><em>进行中</em></span><span class="focus-map-step pending" data-status="pending"><strong>下一步</strong><em>从左侧告诉小备要备哪一课或先查看目录</em></span><span class="focus-map-step pending" data-status="pending"><strong>成果包预览</strong><em>待处理</em></span></div>
+      </section>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      <a class="btn ghost" href="./demo_v0_teacher_surface_0950B_R1.html" title="只读演示，不会正式生成、写飞书、评分或写入记忆。" aria-label="Demo v0：业务能力预览。只读演示，不会正式生成、写飞书、评分或写入记忆。">Demo v0：业务能力预览</a><button class="stage-help-btn" id="stageHelpBtn">?</button><button class="btn ai" id="toggleExtraBtn">查看更多工作卡</button></div></div><div class="layout-note debug-only" id="layoutModeNote" aria-hidden="true">B 模式：全宽主工作台，信息密度最高，默认用于真实教学场景。</div><div class="component-grid doc-scroll focus-workspace-grid" id="componentGrid"><article data-card="focusWorkspace" class="component featured focus-workspace-card focus-visible">
+      <div class="focus-workspace-shell">
+        <div class="component-head focus-head focus-head-compact">
+          <div class="focus-head-title"><div class="focus-head-copy"><span class="focus-component-name">任务列表</span><h3>当前任务候选</h3></div></div>
+          <span class="pill wait">等待开始</span>
+        </div>
+        <div class="focus-task-layout">
+          <div class="focus-primary-panel">
+            <p class="focus-intro">当前还没有选择备课任务。你可以从左侧告诉小备课题、年级和类型，小备会先生成候选，确认前不会进入最终成果包。</p>
+            
+            <section class="focus-main-task" aria-label="当前组件字段">
+              <div class="focus-field-row"><div class="focus-field-label"><span>课题</span></div><div class="focus-field-content">等待老师输入</div></div><div class="focus-field-row"><div class="focus-field-label"><span>年级</span></div><div class="focus-field-content">等待老师输入</div></div><div class="focus-field-row"><div class="focus-field-label"><span>类型</span></div><div class="focus-field-content">可选择单课、大单元或学期规划</div></div><div class="focus-field-row"><div class="focus-field-label"><span>候选状态</span></div><div class="focus-field-content">尚未生成</div></div>
+              <div class="focus-action-row"><button class="btn primary" type="button" data-fill="我要备四年级的创艺节大单元课程，名字叫足球微缩模型">新建大单元</button><button class="btn ai" type="button" data-fill="五年级有哪些课？">查看目录</button><button class="btn ghost" type="button" data-fill="我要做学期规划">做学期规划</button></div>
+            </section>
+            
+            
+            
+          </div>
+          <section class="focus-impact focus-impact-inline" aria-label="可能影响">
+            <div class="focus-mini-title">可能影响</div>
+            <ul class="focus-side-impact"><li><strong>任务列表</strong><span>等待课题后同步</span></li><li><strong>学生任务单</strong><span>等待候选确认后生成</span></li><li><strong>成果包预览</strong><span>等待候选确认后同步</span></li></ul>
+          </section>
+        </div>
+        <details class="focus-package-fold" data-focus-package-fold="">
+          <summary><span>成果包状态</span><strong>2项已进入预览 · 2项待最终确认 · 暂不能生成最终成果包</strong><em>展开成果包详情</em></summary>
+          <div class="focus-package-note">学生任务单和评价建议仍待老师确认。</div>
+          <div class="focus-status-list"><div class="focus-status-row"><strong>教师阅读版</strong><span class="pill">已进入本次备课预览</span><button class="btn ai" type="button" data-fill="教师阅读版打开预览稿">打开预览稿</button></div><div class="focus-status-row"><strong>学生任务单</strong><span class="pill wait">待最终确认</span><button class="btn ai" type="button" data-fill="学生任务单去确认">去确认</button></div><div class="focus-status-row"><strong>材料清单</strong><span class="pill wait">已确认</span><button class="btn ai" type="button" data-fill="材料清单打开预览稿">打开预览稿</button></div><div class="focus-status-row"><strong>评价建议表</strong><span class="pill wait">待最终确认</span><button class="btn ai" type="button" data-fill="评价建议表去确认">去确认</button></div></div>
+          <div class="focus-docx-list"><div class="focus-mini-title">文档预览稿</div>
+      <div class="focus-status-row focus-docx-row">
+        <strong>教师阅读版预览稿</strong>
+        <span class="pill wait">待最终确认</span>
+        <a class="btn ai" target="_blank" rel="noopener" href="../../samples/workbench_docx_dry_run/teacher_read_view_qinglv_dry_run.docx">打开预览稿</a>
+      </div>
+      <div class="focus-status-row focus-docx-row">
+        <strong>学生任务单预览稿</strong>
+        <span class="pill wait">待最终确认</span>
+        <a class="btn ai" target="_blank" rel="noopener" href="../../samples/workbench_docx_dry_run/student_task_sheet_qinglv_dry_run.docx">打开预览稿</a>
+      </div>
+      <div class="focus-status-row focus-docx-row">
+        <strong>材料清单预览稿</strong>
+        <span class="pill wait">待最终确认</span>
+        <a class="btn ai" target="_blank" rel="noopener" href="../../samples/workbench_docx_dry_run/materials_list_qinglv_dry_run.docx">打开预览稿</a>
+      </div>
+      <div class="focus-status-row focus-docx-row">
+        <strong>评价建议表预览稿</strong>
+        <span class="pill wait">待最终确认</span>
+        <a class="btn ai" target="_blank" rel="noopener" href="../../samples/workbench_docx_dry_run/evaluation_advice_qinglv_dry_run.docx">打开预览稿</a>
+      </div></div>
+          <div class="focus-action-row focus-package-actions">
+            <button class="btn ai" type="button" data-focus-package="true">查看成果包预览</button>
+            <button class="btn primary" type="button" data-export-record-preview="true">生成预览记录</button>
+          </div>
+        </details>
+      </div></article><article class="layout-node-strip debug-only" id="layoutTaskFlowCenter" data-card="layoutTaskFlowCenter" aria-hidden="true">
+      <h3>任务流中心</h3>
+      <div class="layout-node-list">
+        <div class="layout-node"><strong>① 小备理解需求</strong><small>老师输入后生成候选。</small></div>
+        <div class="layout-node"><strong>② 候选工作卡</strong><small>活动二和任务单等待确认。</small></div>
+        <div class="layout-node"><strong>③ 教师决策</strong><small>采纳、放弃或继续修改。</small></div>
+        <div class="layout-node block"><strong>④ 成果包门禁</strong><small>任务单和评价建议仍阻断。</small></div>
+        <div class="layout-node"><strong>⑤ 预览记录</strong><small>只生成预览记录，不进入最终交付。</small></div>
+      </div></article>
+      <article class="component featured doc-section status-warn result-first-section" data-card="candidate"><div class="section-head result-head"><div class="section-head-left"><div class="section-icon warn">!</div><div><div class="section-num">大单元概要</div><div class="section-title">足球微缩模型 · 大单元概要</div></div></div><div class="prep-map-inline" data-prep-map="070B2" aria-label="横向备课地图"><span class="prep-map-step done" data-status="done"><strong>任务理解</strong><em>已完成</em></span><span class="prep-map-step current" data-status="current"><strong>大单元概要</strong><em>进行中</em></span><span class="prep-map-step pending" data-status="pending"><strong>课时拆解</strong><em>待处理</em></span><span class="prep-map-step pending" data-status="pending"><strong>学习证据</strong><em>待处理</em></span><span class="prep-map-step pending" data-status="pending"><strong>评价建议</strong><em>待处理</em></span><span class="prep-map-step pending" data-status="pending"><strong>成果包预览</strong><em>待处理</em></span></div><div class="section-head-right"><span class="pill pill-warn">待老师确认</span></div></div><div class="section-divider"></div><div class="section-body result-body"><p class="result-lead">足球微缩模型大单元概要，含大观念、基本问题、三课时安排与评价建议。</p><div class="result-summary-grid"><div class="result-summary-item"><span>单元主题</span><strong>以足球微缩模型为载体，探索空间缩放与细节表现。</strong></div><div class="result-summary-item"><span>大观念</span><strong>艺术创作可以通过观察、缩放、取舍和细节再现，把真实场景转化为有情境的视觉表达。</strong></div><div class="result-summary-item"><span>基本问题</span><strong>如何让足球场景按比例缩小后仍保持关键特征？怎样用有限材料表现丰富的视觉效果？</strong></div><div class="result-summary-item"><span>表现性任务</span><strong>设计并制作一件足球主题微缩场景作品，呈现构思、材料选择、制作过程与最终说明。</strong></div><div class="result-summary-item"><span>三课时安排</span><strong>第1课时观察与构思；第2课时制作与完善；第3课时展示与交流。</strong></div><div class="result-summary-item"><span>学习证据</span><strong>设计草图、材料清单、制作过程记录、最终作品与表达说明。</strong></div><div class="result-summary-item"><span>评价建议</span><strong>围绕构思完整度、比例关系、结构稳定、细节表现与表达说明做预览评价。</strong></div></div><div class="section-callout" data-context-render-slot="0980A" aria-label="当前任务渲染区"><span>当前任务</span><span class="pill wait">大单元概要 · 进行中</span><span class="pill off">下一步：课时拆解</span></div><div class="section-callout result-actions"><span>下一步</span><button class="btn primary" data-fill="进入课时部分，先拆第1课时、第2课时、第3课时的课时组件">进入课时拆解</button><button class="btn ai" data-fill="我想修改大观念/基本问题/三课时安排中的一个字段">继续完善结果</button><button class="btn ghost" data-fill="帮我检查足球微缩模型大单元的课时容量">检查课时分配</button></div></div></article>
+      <article class="component doc-section status-done" data-card="packageCheck"><div class="section-head"><div class="section-head-left"><div class="section-icon done">✓</div><div><div class="section-num">PACKAGE</div><div class="section-title">教学包状态</div></div></div><div class="section-head-right"><span class="pill pill-done">预览检查</span><button class="btn btn-ai btn-sm" data-open="package">查看教学包</button></div></div><div class="section-divider"></div><div class="section-body"><div class="section-text"><p><strong>教师阅读版：</strong>已进入预览。</p><p><strong>学生任务单：</strong>等待大单元概要确认后生成同步建议。</p><p><strong>课堂使用：</strong>当前只做备课预览，暂不进入课堂连接。</p></div></div></article><article class="component" data-card="0952f_next_refinement">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>下一步精修建议</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>建议录制示范微视频、设计分层任务、联动语文或历史拓展《千里江山图》文化背景。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>后续精修建议</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>精修方向、优先级、需要的素材、是否生成配套物</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="next_refinement">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="next_refinement">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="next_refinement">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="next_refinement">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="next_refinement">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="next_refinement">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="next_refinement">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="next_refinement">重写这一张</button></div></details></article><article class="component" data-card="0952f_xiaobei_self_check">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>小备自查</h3></div>
+        <span class="pill wait">等你确认</span>
+      </div>
+      <p>R2 自评认为目标可观测、流程可上课、提问有层次、评价形成闭环、风险策略清晰。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>质量自评 / agent_call_2_self_review</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>自查项、证据、风险等级、待确认项</small></div><span class="pill wait">这张卡最好先看一眼，再决定采纳或追问。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="xiaobei_self_check">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="xiaobei_self_check">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="xiaobei_self_check">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="xiaobei_self_check">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="xiaobei_self_check">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="xiaobei_self_check">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="xiaobei_self_check">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="xiaobei_self_check">重写这一张</button></div></details></article><article class="component" data-card="0952f_risks_adjustments">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>风险与调整</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>覆盖颜色混淆、时间不足、操作顺序、颜料蘸取、多媒体故障等课堂风险。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>可能问题与调整</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>问题、调整策略、备选材料、课前准备</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="risks_adjustments">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="risks_adjustments">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="risks_adjustments">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="risks_adjustments">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="risks_adjustments">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="risks_adjustments">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="risks_adjustments">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="risks_adjustments">重写这一张</button></div></details></article><article class="component" data-card="0952f_evaluation_design">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>评价方式</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>包含过程性观察量表、作品等级标准和学生自评栏。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>评价方式</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>观察点、等级标准、自评栏、互评方式、是否接过程性评价</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="evaluation_design">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="evaluation_design">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="evaluation_design">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="evaluation_design">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="evaluation_design">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="evaluation_design">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="evaluation_design">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="evaluation_design">重写这一张</button></div></details></article><article class="component" data-card="0952f_board_screen_design">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>板书 / 大屏设计</h3></div>
+        <span class="pill wait">等你确认</span>
+      </div>
+      <p>板书聚焦三种颜色、远近规律和设色顺序；大屏包含课题、颜料、长卷、局部对比、步骤和评价示例。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>板书/大屏设计</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>板书布局、大屏页码、图片素材、是否生成PPT</small></div><span class="pill wait">这张卡最好先看一眼，再决定采纳或追问。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="board_screen_design">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="board_screen_design">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="board_screen_design">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="board_screen_design">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="board_screen_design">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="board_screen_design">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="board_screen_design">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="board_screen_design">重写这一张</button></div></details></article><article class="component" data-card="0952f_student_activities">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>学生活动</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>活动包括颜色连连看、色彩观察记录、口诀判断、分层设色创作、一赞一问互评。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>学生活动</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>活动名称、材料、分组方式、完成标准、系统入口</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="student_activities">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="student_activities">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="student_activities">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="student_activities">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="student_activities">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="student_activities">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="student_activities">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="student_activities">重写这一张</button></div></details></article><article class="component" data-card="0952f_teacher_questions">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>教师关键提问</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>包含主色调、远近颜色、点缀色、设色顺序和作品反思等6个问题。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>教师关键提问</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>问题文本、追问层级、对应环节、预期学生回答</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="teacher_questions">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="teacher_questions">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="teacher_questions">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="teacher_questions">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="teacher_questions">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="teacher_questions">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="teacher_questions">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="teacher_questions">重写这一张</button></div></details></article><article class="component" data-card="0952f_classroom_flow">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>课堂流程</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>6个环节：导入、认识矿物色、探究规律、示范、创作、展示评价。</p>
+      <p class="0952f-r4-priority-reason"><strong>建议先处理：</strong>流程决定 40 分钟能不能上完，适合第三个优先处理。</p>
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>课堂流程</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>环节名称、时间、教师行为、学生活动、系统支持</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="classroom_flow">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="classroom_flow">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="classroom_flow">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="classroom_flow">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="classroom_flow">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="classroom_flow">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="classroom_flow">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="classroom_flow">重写这一张</button></div></details></article><article class="component" data-card="0952f_qinglv_color_rule">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>青绿设色规律</h3></div>
+        <span class="pill wait">等你确认</span>
+      </div>
+      <p>当前规则是远山淡、近山浓，以及赭石打底、石绿罩染、石青点染、藤黄提亮。</p>
+      <p class="0952f-r4-priority-reason"><strong>建议先处理：</strong>这是本课最核心的美术知识，需要先确认设色规律是否准确。</p>
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>教学目标 / 教学重难点 / 课堂流程</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>色彩规律、材料依据、示范步骤、学生可理解口诀</small></div><span class="pill wait">这张卡最好先看一眼，再决定采纳或追问。</span></div>
+      </div>
+      
+      <section class="provider-candidate-patch-0952g-r1" data-0952g-r1-provider-candidate-patch="true" data-0952g-r1-target-card="qinglv_color_rule" data-0952g-r1-candidate-status="pending_teacher_confirmation">
+        <div class="component-head">
+          <div>
+            <span class="pill wait">0952G_R1 · provider dry-run 候选</span>
+            <h4>小备给出了一版候选修改</h4>
+          </div>
+          <span class="pill off">确认前不改原卡</span>
+        </div>
+        <div class="list">
+          <div class="row"><div><strong>当前内容</strong><small data-0952g-r1-original-text="true">当前规则是远山淡、近山浓，以及赭石打底、石绿罩染、石青点染、藤黄提亮。</small></div></div>
+          <div class="row"><div><strong>候选修改</strong><small data-0952g-r1-candidate-text="true">**候选摘要**  
+青绿山水设色遵循远淡近浓的规律，以赭石打底、石绿铺色、石青点缀、藤黄提亮，帮助学生把握色彩层次。  
+
+**候选修改文本**（约162字）  
+本课引导学生认识青绿山水的上色顺序：先用赭石淡淡铺底，表现山的基色；再以石绿从远到近、由淡转浓地渲染，体现山体的体积感；随后在山的前面用石青轻轻点缀，突出局部的亮色；最后用藤黄点在最亮的地方，提升整体的光彩。整体遵循“远山淡、近山浓”的视觉规律，帮助学生在绘画时形成层次分明的效果。口诀：赭底石绿，石青点黄，远淡近浓记住它！</small></div></div>
+          <div class="row"><div><strong>保护规则</strong><small>锁定卡：请先解锁再采纳候选；已采纳卡：是否用候选替换已采纳内容；暂不采用卡：请先恢复或采纳新候选。</small></div></div>
+        </div>
+        <div class="component-actions">
+          <button class="btn primary" type="button" data-0952g-r1-provider-candidate-action="采纳候选修改" data-0952g-r1-card="qinglv_color_rule">采纳候选修改</button>
+          <button class="btn ghost" type="button" data-0952g-r1-provider-candidate-action="暂不采用候选" data-0952g-r1-card="qinglv_color_rule">暂不采用候选</button>
+          <button class="btn ai" type="button" data-0952g-r1-provider-candidate-action="继续追问" data-0952g-r1-card="qinglv_color_rule">继续追问</button>
+          <button class="btn ghost" type="button" data-0952g-r1-provider-candidate-action="保留原卡" data-0952g-r1-card="qinglv_color_rule">保留原卡</button>
+        </div>
+      </section>
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="qinglv_color_rule">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="qinglv_color_rule">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="qinglv_color_rule">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="qinglv_color_rule">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="qinglv_color_rule">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="qinglv_color_rule">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="qinglv_color_rule">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="qinglv_color_rule">重写这一张</button></div></details></article><article class="component" data-card="0952f_key_difficult_points">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>重难点</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>重点是颜色辨识和远山淡近山浓；难点是分层设色顺序和迁移实践。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>教学重难点</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>教学重点、教学难点、突破策略</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="key_difficult_points">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="key_difficult_points">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="key_difficult_points">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="key_difficult_points">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="key_difficult_points">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="key_difficult_points">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="key_difficult_points">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="key_difficult_points">重写这一张</button></div></details></article><article class="component" data-card="0952f_teaching_objectives">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>教学目标</h3></div>
+        <span class="pill blue">可先看</span>
+      </div>
+      <p>目标包含颜色辨认、设色顺序、对比观察和传统色彩体验。</p>
+      
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>教学目标</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>目标维度、可观测动词、评价证据、课标对应</small></div><span class="pill wait">可以先浏览，合适就采纳。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="teaching_objectives">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="teaching_objectives">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="teaching_objectives">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="teaching_objectives">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="teaching_objectives">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="teaching_objectives">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="teaching_objectives">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="teaching_objectives">重写这一张</button></div></details></article><article class="component featured" data-card="0952f_topic_understanding">
+      <div class="component-head">
+        <div><span class="pill blue">0952F_R1</span><h3>课题理解</h3></div>
+        <span class="pill wait">等你确认</span>
+      </div>
+      <p>苏少版三年级美术《青绿中国色》，40分钟，综合·探索课型。</p>
+      <p class="0952f-r4-priority-reason"><strong>建议先处理：</strong>先确认课题、年级、课时和课型，后面所有修改才不会跑偏。</p>
+      <div class="list">
+        <div class="row"><div><strong>来源</strong><small>二次修订版 header / 教材版本 / 课时时长 / 课型</small></div><span class="pill off">R2</span></div>
+        <div class="row"><div><strong>可编辑字段</strong><small>教材版本、课题、课时、课型、授课班级、公开课要求</small></div><span class="pill wait">这张卡最好先看一眼，再决定采纳或追问。</span></div>
+      </div>
+      
+      <div class="component-actions 0952f-r4-primary-actions"><button type="button" class="btn primary" data-0952f-r1-action="采纳" data-0952f-r1-card="topic_understanding">采纳</button><button type="button" class="btn ai" data-0952f-r1-action="追问" data-0952f-r1-card="topic_understanding">追问</button><button type="button" class="btn ai" data-0952f-r1-action="精修" data-0952f-r1-card="topic_understanding">精修</button><button type="button" class="btn ghost" data-0952f-r1-action="锁定" data-0952f-r1-card="topic_understanding">锁定</button></div>
+      <details class="0952f-r4-more-actions"><summary>更多处理方式</summary><div class="component-actions"><button type="button" class="btn ghost" data-0952f-r1-action="作为后续依据" data-0952f-r1-card="topic_understanding">作为后续依据</button><button type="button" class="btn ghost" data-0952f-r1-action="稍后确认" data-0952f-r1-card="topic_understanding">稍后确认</button><button type="button" class="btn ghost" data-0952f-r1-action="暂不采用" data-0952f-r1-card="topic_understanding">暂不采用</button><button type="button" class="btn ghost" data-0952f-r1-action="重写这一张" data-0952f-r1-card="topic_understanding">重写这一张</button></div></details></article>
+      <article class="component doc-section status-done" data-card="presetLibraryReadonly" data-preset-library-readonly="0963A" data-template-preference-panel="0977C" aria-label="预设方案库，只读预览"><div class="section-head"><div class="section-head-left"><div class="section-icon done">P</div><div><div class="section-num">PRESET</div><div class="section-title">预设方案库</div></div></div><div class="section-head-right"><span class="pill pill-done">只读候选</span></div></div><div class="section-divider"></div><div class="section-body"><div class="section-text"><p><strong>默认方案：</strong>展示系统推荐的备课字段方案。</p><p><strong>老师可做：</strong>查看、让小备解释、选为草稿偏好。</p><p><strong>安全边界：</strong>不发布、不激活、不写注册库、不写记忆。</p></div><div class="list" data-template-preference-recommendations="0977C" aria-label="方案推荐，只读候选"><div class="row"><div><strong>课前备课默认方案</strong><small>根据当前模板偏好生成的只读推荐候选，确认前不会激活。</small></div><span class="pill wait">待教师确认</span></div><div class="row"><div><strong>学期规划默认方案</strong><small>用于学期规划的只读推荐候选，确认前不会写入偏好。</small></div><span class="pill wait">待教师确认</span></div></div><div class="component-actions"><button class="btn ai" data-fill="小备，解释这个预设方案适合什么备课场景">让小备解释</button><button class="btn ghost" data-fill="把这个预设方案作为草稿偏好，先不要发布或激活">选为草稿偏好</button><button class="btn ghost" type="button" disabled="" aria-disabled="true">作为草稿使用</button></div></div></article>
+      <div class="extra-toggle"><button class="btn ai" id="toggleExtraBtn2">展开其他材料</button></div>
+      <article class="component collapsed-extra" data-card="impact"><div class="component-head"><div><span class="pill warn">当前检查</span><h3>可能影响</h3></div></div><p>大单元概要确认后，会影响三课时拆解、学生任务单和评价证据建议。</p><div class="component-actions"><button class="btn ai" data-fill="帮我检查足球微缩模型大单元的课时容量">检查课时容量</button><button class="btn ai" data-fill="根据足球微缩模型大单元补充学习证据">补充学习证据</button></div></article>
+      <article class="component collapsed-extra" data-card="resources"><div class="component-head"><div><span class="pill blue">资源卡片</span><h3>资源候选</h3></div><button class="btn ai" data-fill="根据当前课题整理资源清单">整理资源清单</button></div><div class="resource-grid"><div class="resource"><strong>作品参考</strong><p>等待当前课题确认后再推荐。</p></div><div class="resource"><strong>材料建议</strong><p>可根据课题和年级生成。</p></div><div class="resource"><strong>表达支架</strong><p>可生成学生任务单建议。</p></div></div></article>
+      <article class="component collapsed-extra debug-only" data-card="contract"><div class="component-head"><div><span class="pill off">调试信息</span><h3>调试模式可见</h3></div></div><p>普通老师不需要查看这一项。管理员调试时可查看候选内容和应用连接状态。</p><pre class="contract">{`n  "候选内容": "待老师确认后才进入最终成果包",`n  "应用连接状态": "暂不进入课堂使用"`n}</pre></article>
+    </div><div class="doc-footer"><span class="doc-footer-note">预览内容确认前不进入最终成果包</span><div class="doc-footer-actions"><button class="btn ai" data-fill="帮我检查整份教案的时间分配">检查时间分配</button><button class="btn ghost" data-open="download">导出预览</button><button class="btn primary" data-open="package">成果包预览</button></div></div></section>
+  </main>
+  
+  <div class="modal" id="helpModal"><div class="help-card"><h2>当前工作台说明</h2><div class="help-grid"><section class="help-sec"><h3>普通说明</h3><p>小备会根据你的需求打开不同卡片。你只需要确认、修改和预览。</p></section><section class="help-sec"><h3>默认简洁</h3><p>首屏只显示三个关键卡片。查看更多工作卡需要时再展开。</p></section><section class="help-sec"><h3>高级信息</h3><p>候选字段、高级信息、连接开关等技术信息默认隐藏。</p></section><section class="help-sec"><h3>安全边界</h3><p>当前只做备课预览，不进入课堂发布、外部写入或正式评价，也不进入额外创作工具。</p></section></div><div class="modal-actions"><button class="btn primary" id="closeHelp">知道了</button></div></div></div><div class="toast" id="toast">已交给小备处理</div>
+</div>
+<script src="./workbench_markdown_renderer_v1.js"></script>
+<script src="./workbench_markdown_engine_adapter_070H.js"></script>
+<script src="./workbench_message_renderer_v1.js"></script>
+<script>
+const app=document.getElementById('app'),composer=document.getElementById('composer'),toast=document.getElementById('toast'),stream=document.getElementById('chatStream'),help=document.getElementById('helpModal'),uploadStrip=document.getElementById('uploadStrip'),grid=document.getElementById('componentGrid');
+function showToast(t){toast.textContent=t;toast.classList.add('show');clearTimeout(window.__toast);window.__toast=setTimeout(()=>toast.classList.remove('show'),1800)}
+function focusComposer(t){if(t)composer.value=t;composer.focus();showToast('已回到底部输入区')}
+function focusCard(n){if(window.XIAOBEI_FOCUS_WORKSPACE_V1&&window.XIAOBEI_FOCUS_WORKSPACE_V1.setFocusTask)window.XIAOBEI_FOCUS_WORKSPACE_V1.setFocusTask(n);const c=document.querySelector(`[data-card="${n}"]`)||document.querySelector('[data-card="focusWorkspace"]');if(!c)return;if(c.classList.contains('collapsed-extra')){grid.classList.add('show-extra')}const visible=document.querySelector('[data-card="focusWorkspace"]')||c;visible.scrollIntoView({behavior:'smooth',block:'center'});visible.style.outline='3px solid rgba(22,132,111,.22)';setTimeout(()=>visible.style.outline='',1200)}
+function renderWorkbenchMessage(role,content_format,content){const r=window.XIAOBEI_MESSAGE_RENDERER_V1;if(r&&typeof r.renderMessage==='function')return r.renderMessage({role,content_format,content});const html=String(content||'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])).replace(/\r?\n/g,'<br>');return{html,role,content_format:'plain_text',warnings:['message_renderer_missing_fallback_plain_text']}}
+function rememberWorkbenchMessage(node,role,content_format,content){node.dataset.xbMessageRole=role;node.dataset.xbContentFormat=content_format;node.dataset.xbMessageContent=String(content||'')}
+function appendTeacher(t){const m=document.createElement('div');m.className='msg teacher';const content=t||'继续处理当前组件';const result=renderWorkbenchMessage('teacher','plain_text',content);rememberWorkbenchMessage(m,'teacher','plain_text',content);m.innerHTML=`<div class="bubble-wrap"><span class="speaker">老师</span><div class="bubble">${result.html}</div></div>`;stream.appendChild(m);stream.scrollTop=stream.scrollHeight}
+function appendXiaobei(t){const m=document.createElement('div');m.className='msg xb';const content=String(t||'');const result=renderWorkbenchMessage('assistant','safe_markdown',content);rememberWorkbenchMessage(m,'assistant','safe_markdown',content);m.innerHTML=`<div class="avatar">小备</div><div class="bubble-wrap"><span class="speaker">小备</span><div class="bubble"><div class="wb-message-text">${result.html}</div></div></div>`;stream.appendChild(m);stream.scrollTop=stream.scrollHeight}
+document.addEventListener('click',e=>{const newSession=e.target.closest('[data-xb-new-session]');if(newSession){if(window.XiaobeiWorkbenchSessionManagerV1&&window.XiaobeiWorkbenchSessionManagerV1.createSession){window.XiaobeiWorkbenchSessionManagerV1.createSession();showToast('已新开备课会话')}return}const fill=e.target.closest('[data-fill]');if(fill)focusComposer(fill.dataset.fill);const focus=e.target.closest('[data-focus]');if(focus)focusCard(focus.dataset.focus);const open=e.target.closest('[data-open]');if(open){document.querySelectorAll('.nav-tab').forEach(n=>n.classList.toggle('active',n===open));const map={tasks:'tasks',planning:'semesterSchedule',lesson:'candidate',resources:'resources',evaluation:'impact',package:'packageCheck',docs:'tasks',download:'packageCheck'};focusCard(map[open.dataset.open]||'tasks');const menu=document.getElementById('capabilityMenu');if(menu)menu.open=false;focusComposer('打开'+open.textContent.trim()+'相关组件')}const remove=e.target.closest('[data-remove-file]');if(remove){remove.parentElement.remove();showToast('已从资料中移除')}});
+document.getElementById('sendBtn').addEventListener('click',()=>{if(window.XIAOBEI_MOCK_AGENT_ROUTER_V1)return;const t=composer.value.trim();appendTeacher(t);composer.value='';appendXiaobei('**小备发送脚本还在加载：**\n\n- 请稍后再试。\n- 发送入口会保持在左侧聊天栏。');showToast('小备收到')});
+document.getElementById('collapseAgent').addEventListener('click',()=>app.classList.add('agent-collapsed'));document.getElementById('expandAgent').addEventListener('click',()=>app.classList.remove('agent-collapsed'));
+(()=>{
+const handle=document.getElementById('resizeHandle'),wb=document.querySelector('.workbench'),panel=document.querySelector('.chat-panel');
+if(!handle||!wb||!panel)return;
+const MIN_LEFT=320,MIN_STAGE=426,DEFAULT_RATIO=.36;
+let dragging=false,startX=0,startW=0;
+const clamp=(v,min,max)=>Math.min(Math.max(v,min),max);
+const availableWidth=()=>Math.max(1,wb.getBoundingClientRect().width);
+const normalizeRatio=ratio=>{
+  const width=availableWidth();
+  const min=MIN_LEFT/width;
+  const max=Math.max(min,1-MIN_STAGE/width);
+  return clamp(Number.isFinite(ratio)?ratio:DEFAULT_RATIO,min,max);
+};
+const setRatio=ratio=>wb.style.setProperty('--xb-agent-ratio',(normalizeRatio(ratio)*100).toFixed(3)+'%');
+handle.addEventListener('pointerdown',e=>{
+  if(app.classList.contains('agent-collapsed'))return;
+  dragging=true;
+  startX=e.clientX;
+  startW=panel.getBoundingClientRect().width;
+  handle.classList.add('dragging');
+  handle.setPointerCapture&&handle.setPointerCapture(e.pointerId);
+  document.body.style.cursor='col-resize';
+  document.body.style.userSelect='none';
+  e.preventDefault();
+});
+handle.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  const width=availableWidth();
+  const leftWidth=clamp(startW+e.clientX-startX,MIN_LEFT,Math.max(MIN_LEFT,width-MIN_STAGE));
+  setRatio(leftWidth/availableWidth());
+});
+const stop=e=>{
+  if(!dragging)return;
+  dragging=false;
+  handle.classList.remove('dragging');
+  if(e&&handle.releasePointerCapture)try{handle.releasePointerCapture(e.pointerId)}catch(_){}
+  document.body.style.cursor='';
+  document.body.style.userSelect='';
+};
+handle.addEventListener('pointerup',stop);
+handle.addEventListener('pointercancel',stop);
+handle.addEventListener('dblclick',()=>app.classList.add('agent-collapsed'));
+})();
+document.getElementById('helpBtn').addEventListener('click',()=>help.classList.add('show'));document.getElementById('stageHelpBtn').addEventListener('click',()=>help.classList.add('show'));document.getElementById('closeHelp').addEventListener('click',()=>help.classList.remove('show'));help.addEventListener('click',e=>{if(e.target===help)help.classList.remove('show')});
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('active',x===b));showToast('已切换到'+b.dataset.mode)}));
+document.getElementById('uploadBtn').addEventListener('click',()=>{const chip=document.createElement('span');chip.className='file-chip';chip.innerHTML='新资料 <button data-remove-file>×</button>';uploadStrip.appendChild(chip);showToast('资料已加入本次备课')});
+document.getElementById('settingsBtn').addEventListener('click',()=>document.getElementById('settingsPanel').classList.toggle('show'));
+document.getElementById('toggleExtraBtn').addEventListener('click',()=>{grid.classList.toggle('show-extra');showToast(grid.classList.contains('show-extra')?'已展开其他组件':'已收起其他组件')});
+document.getElementById('toggleExtraBtn2').addEventListener('click',()=>{grid.classList.add('show-extra');showToast('已展开其他组件')});
+</script>
+<script src="./workbench_layout_mode_v1.js"></script>
+<script src="./workbench_left_chat_layout_v1.js"></script>
+<script src="./workbench_session_storage_v1.js"></script>
+<script src="./workbench_dynamic_cards_v1.js"></script>
+<script src="./workbench_official_field_cards_v1.js"></script>
+<script src="./workbench_official_field_question_flow_v1.js"></script>
+<script src="./workbench_context_resolver_v1.js"></script>
+<script src="./workbench_intent_router_v1.js"></script>
+<script src="./workbench_api_client_v1.js"></script>
+<script src="./workbench_agent_runtime_client_v1.js"></script>
+<script src="./workbench_real_ai_status_v1.js"></script>
+<script src="./workbench_mock_agent_router_v1.js"></script>  <script src="./workbench_candidate_decision_v1.js"></script>
+  <script src="./workbench_issue_capture_v1.js"></script>
+
+  <script src="./workbench_preview_sync_v1.js"></script>
+
+  <script src="./workbench_package_gate_v1.js"></script>
+
+  <script src="./workbench_docx_preview_links_v1.js"></script>
+  <script src="./workbench_ui_mode_switch_v1.js"></script>
+  <script src="./workbench_view_model_adapter_069B.js"></script>
+  <script src="./workbench_viewmodel_adapter_069B.js"></script>
+  <script src="./workbench_viewmodel_smoke_069B.js"></script>
+  <script src="./workbench_run_trace_panel_069C.js"></script>
+  <script src="./workbench_context_stage_collapse_069D.js"></script>
+  <script src="./workbench_runtime_preview_bridge_069E.js"></script>
+  <script src="./workbench_runtime_preview_smoke_069F.js"></script>
+
+  <script src="./workbench_package_preview_v1.js"></script>
+
+  <script src="./workbench_export_record_dry_run_v1.js"></script>
+
+<script src="./workbench_export_confirm_v1.js"></script>
+<script src="./workbench_semester_schedule_planning_v1.js"></script>
+<script src="./workbench_focus_workspace_v1.js"></script>
+<script src="../feishu-real-data-v1.js"></script>
+<script src="./workbench_user_system_v1.js"></script>
+<script src="./workbench_session_manager_v1.js"></script>
+<script src="./workbench_chat_avatar_v2.js"></script>
+<script src="./workbench_preview_viewmodel_adapter_070G.js"></script>
+<script src="./workbench_preview_viewmodel_smoke_070G.js"></script>
+<!-- 0952F_R1 prototype existing workbench runtime injection start -->
+<script src="./fixtures/agent_output_existing_workbench_fixture_0952F_R1.js"></script>
+<script src="./fixtures/provider_candidate_patch_0952G_R1.js"></script>
+<script src="./agent_output_to_existing_workbench_adapter_0952F_R1.js"></script>
+<!-- 0952F_R1 prototype existing workbench runtime injection end -->
+
+
+
+<style id="056B6-chat-card-slim-fix">
+  /* Slim Xiaobei left chat: no large recommendation cards in the narrow chat rail. */
+  .chat-stream {
+    gap: 10px !important;
+    padding: 12px !important;
+  }
+  .msg {
+    gap: 7px !important;
+  }
+  .avatar {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 11px !important;
+    font-size: 11px !important;
+  }
+  .bubble {
+    padding: 10px 12px !important;
+    font-size: 12.5px !important;
+    line-height: 1.62 !important;
+    border-radius: 16px !important;
+  }
+  .inline-card {
+    margin-top: 4px !important;
+    padding: 8px 9px !important;
+    border-radius: 14px !important;
+    background: rgba(247,251,248,.86) !important;
+    box-shadow: none !important;
+  }
+  .inline-card h4,
+  .inline-card ul {
+    display: none !important;
+  }
+  .inline-actions {
+    margin-top: 0 !important;
+    gap: 6px !important;
+  }
+  .inline-actions button {
+    padding: 5px 8px !important;
+    font-size: 11.5px !important;
+    border-radius: 999px !important;
+    background: #fff !important;
+    color: #1c6257 !important;
+    border: 1px solid rgba(22,132,111,.16) !important;
+  }
+  .inline-actions button:first-child {
+    background: rgba(22,132,111,.08) !important;
+    color: var(--teal) !important;
+    border-color: rgba(22,132,111,.2) !important;
+  }
+.debug-only{display:none!important}body.debug-mode .debug-only{display:block!important}</style>
+<style id="056B6-left-chat-compact-final">
+  /* Final left-rail fix: no huge empty chat canvas. Xiaobei rail is a compact current conversation summary. */
+  .chat-panel {
+    grid-template-rows: auto auto minmax(0, 1fr) auto !important;
+  }
+  .chat-stream {
+    align-content: start !important;
+    align-items: start !important;
+    grid-auto-rows: max-content !important;
+    gap: 8px !important;
+    padding: 12px !important;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.34), transparent),
+      repeating-linear-gradient(135deg, rgba(22,132,111,.018) 0 1px, transparent 1px 14px) !important;
+    min-height: 0 !important;
+  }
+  .msg {
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: start !important;
+    margin: 0 !important;
+  }
+  .msg.xb {
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+  }
+  .msg.teacher {
+    justify-items: end !important;
+  }
+  .avatar {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 10px !important;
+    font-size: 10px !important;
+  }
+  .bubble-wrap {
+    width: 100% !important;
+    gap: 4px !important;
+  }
+  .bubble {
+    width: auto !important;
+    max-width: 100% !important;
+    padding: 9px 11px !important;
+    border-radius: 15px !important;
+    font-size: 12.3px !important;
+    line-height: 1.6 !important;
+  }
+  .msg.teacher .bubble {
+    max-width: 86% !important;
+  }
+  .inline-card {
+    width: auto !important;
+    max-width: 100% !important;
+    margin-top: 2px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .inline-card h4,
+  .inline-card ul {
+    display: none !important;
+  }
+  .inline-actions {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    margin-top: 0 !important;
+  }
+  .inline-actions button {
+    padding: 4px 8px !important;
+    min-height: 24px !important;
+    font-size: 11px !important;
+    box-shadow: none !important;
+  }
+  .chat-status {
+    padding: 8px 12px !important;
+  }
+  .composer.xb-left-composer {
+    align-self: end !important;
+  }
+  .context-line {
+    font-size: 12px !important;
+  }
+.debug-only{display:none!important}body.debug-mode .debug-only{display:block!important}</style>
+<style id="069A-visual-shell-v1-4-5">
+  @import url("./workbench_visual_shell_v1_4_5.css");
+</style>
+<style id="070A-doc-ai-visual-bridge">
+  @import url("./workbench_visual_bridge_doc_ai_070A.css");
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div id="xbAiStatusPanel" class="xb-ai-status-panel"><h3>小备 AI 连接</h3><p data-ai-status-desc="">真实 AI 已临时关闭，当前只使用本地预览。</p><p data-ai-status-base="">当前服务：http://127.0.0.1:8082/api/workbench · 真实候选模式</p><div class="xb-ai-status-actions"><button type="button" class="primary" data-ai-enable="">重新开启真实 AI</button><button type="button" data-ai-preview="">临时关闭真实 AI</button><button type="button" data-ai-local="">使用本机服务</button><button type="button" data-ai-check="">检查连接</button></div></div><div id="xiaobeiIssueCaptureModal" class="xb-issue-modal">
+      <section class="xb-issue-panel" role="dialog" aria-modal="true" aria-labelledby="xiaobeiIssueTitle">
+        <h3 id="xiaobeiIssueTitle">这次哪里不对？</h3>
+        <p>选择一个问题类型，必要时补一句。小备会自动记录当前对话、上下文、意图、候选和右侧工作卡状态。</p>
+        <div class="xb-issue-type-grid" data-issue-types=""><button type="button" data-issue-type="意图理解错了" class="active">意图理解错了</button><button type="button" data-issue-type="上下文丢了" class="">上下文丢了</button><button type="button" data-issue-type="新课题识别错了" class="">新课题识别错了</button><button type="button" data-issue-type="单课 / 大单元判断错了" class="">单课 / 大单元判断错了</button><button type="button" data-issue-type="课时数没记住" class="">课时数没记住</button><button type="button" data-issue-type="候选没有进卡片" class="">候选没有进卡片</button><button type="button" data-issue-type="右侧工作卡没更新" class="">右侧工作卡没更新</button><button type="button" data-issue-type="把旧课题带进来了" class="">把旧课题带进来了</button><button type="button" data-issue-type="回复太空泛" class="">回复太空泛</button><button type="button" data-issue-type="此处不应该是占位信息和非AI回复" class="">此处不应该是占位信息和非AI回复</button><button type="button" data-issue-type="任务单不像学生用" class="">任务单不像学生用</button><button type="button" data-issue-type="字段追问听不懂" class="">字段追问听不懂</button><button type="button" data-issue-type="跳过字段后状态不清楚" class="">跳过字段后状态不清楚</button><button type="button" data-issue-type="误导成已保存 / 已导出 / 已评分" class="">误导成已保存 / 已导出 / 已评分</button><button type="button" data-issue-type="其他" class="">其他</button></div>
+        <textarea class="xb-issue-note" data-issue-note="" placeholder="可选：应该怎样？例如：应该继续足球之光大单元，不该回旧课题。"></textarea>
+        <p class="xb-issue-status" data-issue-status="">记录会保存在本机项目的问题目录里，之后可集中回放。</p>
+        <div class="xb-issue-actions">
+          <button class="btn ghost" type="button" data-issue-close="">取消</button>
+          <button class="btn ai" type="button" data-issue-copy="">复制问题包</button>
+          <button class="btn primary" type="button" data-issue-record="">记录问题</button>
+        </div>
+        <textarea class="xb-issue-json" data-issue-json="" readonly="" placeholder="记录后这里会保留一份 JSON 备份；本机服务不可用时可复制给 Codex。"></textarea>
+      </section>
+    </div></body></html>

@@ -1,0 +1,5 @@
+# 0975D_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_PRESENTATION_VIEWMODEL_SMOKE
+
+Status: `PASS`. This stage works on visible presentation candidates only and does not apply real Workbench UI.
+
+Next: `0975E_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_PRESENTATION_UI_APPLY_GATE`

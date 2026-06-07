@@ -1,0 +1,5 @@
+# 0975F_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_PRESENTATION_CANDIDATE_V0_SEAL
+
+Status: `SEALED`. This stage works on visible presentation candidates only and does not apply real Workbench UI.
+
+Next: `0976A_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_APPLY_SCOPE_CONTRACT`

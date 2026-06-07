@@ -1,0 +1,17 @@
+{
+  "contract_id": "workbench_skill_call_v1",
+  "version": "066A_skill_call_v1",
+  "required_fields": [
+    "skill_call_id",
+    "skill_id",
+    "action_id",
+    "intent_id",
+    "teacher_message",
+    "task_object",
+    "runtime_memory",
+    "write_allowed",
+    "requires_teacher_confirmation"
+  ],
+  "write_allowed": false,
+  "requires_teacher_confirmation": true
+}

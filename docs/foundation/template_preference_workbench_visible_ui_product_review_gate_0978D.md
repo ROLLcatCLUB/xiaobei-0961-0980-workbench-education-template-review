@@ -1,0 +1,7 @@
+# 0978D_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PRODUCT_REVIEW_GATE
+
+Status: `HOLD_FOR_PLACEMENT_REPAIR`. Browser/product review for the template preference Workbench UI apply.
+
+Caveat: `screenshot_captured_but_template_preference_panel_not_visible_in_first_viewport`.
+
+Next: `0978E_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_ROLLBACK_OR_REPAIR_DECISION`

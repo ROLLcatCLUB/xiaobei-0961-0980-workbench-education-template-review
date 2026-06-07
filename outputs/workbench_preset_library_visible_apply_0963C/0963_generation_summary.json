@@ -1,0 +1,41 @@
+{
+  "timestamp": "20260607_080718",
+  "created": {
+    "0963A": {
+      "slug": "workbench_preset_library_visible_readonly_apply_0963A",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963A_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_20260607_080718",
+      "status": "PASS"
+    },
+    "0963B": {
+      "slug": "workbench_preset_library_visible_readonly_apply_smoke_0963B",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963B_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_SMOKE_20260607_080718",
+      "status": "PASS"
+    },
+    "0963C": {
+      "slug": "workbench_preset_library_visible_readonly_apply_seal_or_rollback_0963C",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963C_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_SEAL_OR_ROLLBACK_20260607_080718",
+      "status": "SEALED"
+    }
+  },
+  "zip_infos": {
+    "0963A": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963A_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_20260607_080718\\workbench_preset_library_visible_readonly_apply_0963A_review_package.zip",
+      "sha256": "21c9a001f25fbd4951fce97640737162942ea436c1232c8c7d4cab2d0cbb7706",
+      "entry_count": 10,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963A_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_20260607_080718"
+    },
+    "0963B": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963B_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_SMOKE_20260607_080718\\workbench_preset_library_visible_readonly_apply_smoke_0963B_review_package.zip",
+      "sha256": "2fd35dbab6a866536cd428bbe43a7479859f205a4b440a1e3a4db78a712dc7d7",
+      "entry_count": 11,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963B_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_SMOKE_20260607_080718"
+    },
+    "0963C": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963C_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_SEAL_OR_ROLLBACK_20260607_080718\\workbench_preset_library_visible_readonly_apply_seal_or_rollback_0963C_review_package.zip",
+      "sha256": "8f563f83937915fc78d3daa7e1254fbd8b5c2110982bd1b14eeafadf3c2d67ba",
+      "entry_count": 12,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0963C_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_SEAL_OR_ROLLBACK_20260607_080718"
+    }
+  },
+  "timestamp_corrected": "20260607_081200_structural_smoke_repair"
+}

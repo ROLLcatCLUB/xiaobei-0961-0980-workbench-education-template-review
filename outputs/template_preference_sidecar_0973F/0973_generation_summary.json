@@ -1,0 +1,73 @@
+{
+  "timestamp": "20260607_090724",
+  "created": {
+    "0973A": {
+      "slug": "template_preference_store_sidecar_actual_apply_or_hold_scope_contract_0973A",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973A_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_OR_HOLD_SCOPE_CONTRACT_20260607_090724",
+      "status": "CONTRACT_PASS"
+    },
+    "0973B": {
+      "slug": "template_preference_store_sidecar_actual_apply_preflight_final_0973B",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973B_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_PREFLIGHT_FINAL_20260607_090724",
+      "status": "PASS"
+    },
+    "0973C": {
+      "slug": "template_preference_store_sidecar_synthetic_actual_apply_0973C",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973C_TEMPLATE_PREFERENCE_STORE_SIDECAR_SYNTHETIC_ACTUAL_APPLY_20260607_090724",
+      "status": "PASS"
+    },
+    "0973D": {
+      "slug": "template_preference_store_sidecar_actual_apply_smoke_0973D",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973D_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_SMOKE_20260607_090724",
+      "status": "PASS"
+    },
+    "0973E": {
+      "slug": "template_preference_store_sidecar_rollback_readiness_0973E",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973E_TEMPLATE_PREFERENCE_STORE_SIDECAR_ROLLBACK_READINESS_20260607_090724",
+      "status": "PASS"
+    },
+    "0973F": {
+      "slug": "template_preference_store_sidecar_actual_apply_v0_seal_0973F",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973F_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_V0_SEAL_20260607_090724",
+      "status": "SEALED"
+    }
+  },
+  "zip_infos": {
+    "0973A": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973A_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_OR_HOLD_SCOPE_CONTRACT_20260607_090724\\template_preference_store_sidecar_actual_apply_or_hold_scope_contract_0973A_review_package.zip",
+      "sha256": "e4723de0c7a3994f76494cae9d7f68e639c1ec92516f5210b41446b9ed51fbba",
+      "entry_count": 7,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973A_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_OR_HOLD_SCOPE_CONTRACT_20260607_090724"
+    },
+    "0973B": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973B_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_PREFLIGHT_FINAL_20260607_090724\\template_preference_store_sidecar_actual_apply_preflight_final_0973B_review_package.zip",
+      "sha256": "b1975f97a0716d71dc0f247695a7e419c76ebac28925b740ddd33f6b2fdb801f",
+      "entry_count": 8,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973B_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_PREFLIGHT_FINAL_20260607_090724"
+    },
+    "0973C": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973C_TEMPLATE_PREFERENCE_STORE_SIDECAR_SYNTHETIC_ACTUAL_APPLY_20260607_090724\\template_preference_store_sidecar_synthetic_actual_apply_0973C_review_package.zip",
+      "sha256": "5a3649bbb7a4073ece9436d88fba187e689f60f56eed45367a499a647182feaf",
+      "entry_count": 10,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973C_TEMPLATE_PREFERENCE_STORE_SIDECAR_SYNTHETIC_ACTUAL_APPLY_20260607_090724"
+    },
+    "0973D": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973D_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_SMOKE_20260607_090724\\template_preference_store_sidecar_actual_apply_smoke_0973D_review_package.zip",
+      "sha256": "79ca7fa4a5d80600acb820eec656d20a28072eacc6ca30f9a45c48fe0f378130",
+      "entry_count": 11,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973D_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_SMOKE_20260607_090724"
+    },
+    "0973E": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973E_TEMPLATE_PREFERENCE_STORE_SIDECAR_ROLLBACK_READINESS_20260607_090724\\template_preference_store_sidecar_rollback_readiness_0973E_review_package.zip",
+      "sha256": "51d58c284033a945124968bda6fcfcc4373fda4c7e9db9cf51c2bb47eef50d2b",
+      "entry_count": 12,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973E_TEMPLATE_PREFERENCE_STORE_SIDECAR_ROLLBACK_READINESS_20260607_090724"
+    },
+    "0973F": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973F_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_V0_SEAL_20260607_090724\\template_preference_store_sidecar_actual_apply_v0_seal_0973F_review_package.zip",
+      "sha256": "bfc4858865152e2faf07285816cdfb7263dec66063a8f65467c5ba99ffae8f82",
+      "entry_count": 13,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0973F_TEMPLATE_PREFERENCE_STORE_SIDECAR_ACTUAL_APPLY_V0_SEAL_20260607_090724"
+    }
+  }
+}

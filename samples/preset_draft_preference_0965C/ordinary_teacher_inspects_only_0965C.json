@@ -1,0 +1,11 @@
+{
+  "fixture_id": "ordinary_teacher_inspects_only_0965C",
+  "user_role": "ordinary_teacher",
+  "source_visible_entry": "workbench_preset_library_readonly_card",
+  "preset_scheme_id": "default_art_lesson_prep_scheme_v0_candidate",
+  "selection_intent": "inspect_only",
+  "expected_candidate_status": "inspect_only_no_candidate",
+  "expected_next_allowed_action": "no_write",
+  "contains_real_student_data": false,
+  "contains_secret": false
+}

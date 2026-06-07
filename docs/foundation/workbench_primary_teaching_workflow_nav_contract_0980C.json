@@ -1,0 +1,255 @@
+{
+  "stage_id": "0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT",
+  "stage_code": "0980C",
+  "line": "workbench_information_architecture",
+  "created_at": "2026-06-07T11:28:07+08:00",
+  "final_status": "CONTRACT_PASS",
+  "scope": "primary_teaching_workflow_nav_registration_contract_only_no_ui_apply",
+  "source_stage": "0980B_WORKBENCH_CONTEXT_RENDER_SLOT_VIEWMODEL_CONTRACT",
+  "source_status": "CONTRACT_PASS",
+  "user_reframed_next_stage": true,
+  "contract_goal": "Replace the temporary topbar label 'task list' with registered primary teaching workflow domains, and define which sub-items belong in dropdown menus versus the lower context render strip.",
+  "teacher_facing_principle": {
+    "topbar_primary_nav": "teacher chooses the business domain",
+    "dropdown_menu": "teacher chooses the work type inside that domain",
+    "context_render_strip": "system shows current work context, secondary steps, progress, and the next teacher action",
+    "main_workspace": "system renders candidate content, field forms, scheme recommendations, revisions, and preview artifacts"
+  },
+  "primary_nav_domains": [
+    {
+      "domain_id": "teaching_planning",
+      "label": "教学规划",
+      "order": 1,
+      "domain_role": "core_teaching_workflow",
+      "domain_summary": "Overall teaching progress, calendar, unit pacing, school activities, and preparation planning.",
+      "dropdown_task_types": [
+        {
+          "task_type_id": "semester_plan",
+          "label": "学期规划",
+          "context_strip_mode": "planning_timeline"
+        },
+        {
+          "task_type_id": "unit_plan",
+          "label": "单元规划",
+          "context_strip_mode": "unit_sequence"
+        },
+        {
+          "task_type_id": "weekly_schedule",
+          "label": "周课时安排",
+          "context_strip_mode": "week_schedule"
+        },
+        {
+          "task_type_id": "school_activity_alignment",
+          "label": "学校活动衔接",
+          "context_strip_mode": "calendar_alignment"
+        },
+        {
+          "task_type_id": "resource_readiness",
+          "label": "资源准备清单",
+          "context_strip_mode": "resource_checklist"
+        }
+      ]
+    },
+    {
+      "domain_id": "lesson_design",
+      "label": "课堂设计",
+      "order": 2,
+      "domain_role": "core_teaching_workflow",
+      "domain_summary": "Design one concrete class session or lesson package, including objectives, activities, questions, materials, assignments, and differentiated tasks.",
+      "dropdown_task_types": [
+        {
+          "task_type_id": "new_lesson_design",
+          "label": "新课设计",
+          "context_strip_mode": "lesson_design_steps"
+        },
+        {
+          "task_type_id": "review_lesson_design",
+          "label": "复习课设计",
+          "context_strip_mode": "review_lesson_steps"
+        },
+        {
+          "task_type_id": "activity_lesson_design",
+          "label": "活动课设计",
+          "context_strip_mode": "activity_flow"
+        },
+        {
+          "task_type_id": "open_class_design",
+          "label": "公开课设计",
+          "context_strip_mode": "showcase_lesson_steps"
+        },
+        {
+          "task_type_id": "assignment_task_sheet_design",
+          "label": "作业/任务单设计",
+          "context_strip_mode": "task_sheet_steps"
+        }
+      ]
+    },
+    {
+      "domain_id": "classroom_implementation",
+      "label": "课堂实施",
+      "order": 3,
+      "domain_role": "core_teaching_workflow",
+      "domain_summary": "Support live class execution, observation, collection, and in-class adjustment without becoming the planning or evaluation module.",
+      "dropdown_task_types": [
+        {
+          "task_type_id": "live_lesson_flow",
+          "label": "课堂流程",
+          "context_strip_mode": "live_flow_progress"
+        },
+        {
+          "task_type_id": "classroom_observation",
+          "label": "课堂观察记录",
+          "context_strip_mode": "observation_capture"
+        },
+        {
+          "task_type_id": "student_work_collection",
+          "label": "学生作品采集",
+          "context_strip_mode": "collection_status"
+        },
+        {
+          "task_type_id": "in_class_adjustment",
+          "label": "课堂即时调整",
+          "context_strip_mode": "adjustment_options"
+        },
+        {
+          "task_type_id": "temporary_lesson_notes",
+          "label": "临时备注",
+          "context_strip_mode": "note_capture"
+        }
+      ]
+    },
+    {
+      "domain_id": "evaluation_reflection",
+      "label": "评价复盘",
+      "order": 4,
+      "domain_role": "core_teaching_workflow",
+      "domain_summary": "Evaluate learning evidence, student work, feedback, and follow-up adjustments after class.",
+      "dropdown_task_types": [
+        {
+          "task_type_id": "student_work_evaluation",
+          "label": "作品/作业评价",
+          "context_strip_mode": "rubric_review"
+        },
+        {
+          "task_type_id": "learning_evidence_analysis",
+          "label": "学情分析",
+          "context_strip_mode": "evidence_summary"
+        },
+        {
+          "task_type_id": "student_feedback",
+          "label": "学生反馈建议",
+          "context_strip_mode": "feedback_drafting"
+        },
+        {
+          "task_type_id": "followup_lesson_adjustment",
+          "label": "后续课堂调整",
+          "context_strip_mode": "next_lesson_adjustment"
+        },
+        {
+          "task_type_id": "classroom_collection_review",
+          "label": "课堂采集复盘",
+          "context_strip_mode": "collection_review"
+        }
+      ]
+    },
+    {
+      "domain_id": "scheme_resource",
+      "label": "方案资源",
+      "order": 5,
+      "domain_role": "supporting_capability",
+      "domain_summary": "Manage templates, field schemes, materials, school-based resources, and teacher favorites as supporting capabilities rather than a lesson flow step.",
+      "dropdown_task_types": [
+        {
+          "task_type_id": "preset_scheme_library",
+          "label": "预设方案库",
+          "context_strip_mode": "scheme_browse"
+        },
+        {
+          "task_type_id": "field_scheme_library",
+          "label": "字段方案库",
+          "context_strip_mode": "field_scheme_browse"
+        },
+        {
+          "task_type_id": "teaching_material_library",
+          "label": "教材素材库",
+          "context_strip_mode": "material_browse"
+        },
+        {
+          "task_type_id": "school_based_scheme",
+          "label": "校本方案",
+          "context_strip_mode": "school_scheme_browse"
+        },
+        {
+          "task_type_id": "teacher_favorites",
+          "label": "我的收藏",
+          "context_strip_mode": "favorite_browse"
+        }
+      ]
+    }
+  ],
+  "placement_policy": {
+    "topbar_contains": [
+      "primary_nav_domains"
+    ],
+    "dropdown_contains": [
+      "dropdown_task_types"
+    ],
+    "context_render_strip_contains": [
+      "selected_domain",
+      "selected_task_type",
+      "secondary_menu",
+      "progress_steps",
+      "current_required_teacher_input",
+      "next_action_hint"
+    ],
+    "main_workspace_contains": [
+      "candidate_cards",
+      "template_recommendations",
+      "field_collection",
+      "generated_content_preview",
+      "revision_workspace",
+      "export_preview"
+    ],
+    "forbidden_topbar_labels": [
+      "任务列表"
+    ],
+    "maximum_primary_domain_count": 5
+  },
+  "context_strip_default_steps": [
+    "understand_work",
+    "select_task_type",
+    "choose_or_confirm_scheme",
+    "collect_required_fields",
+    "generate_or_preview_candidate",
+    "revise_and_confirm",
+    "package_or_archive"
+  ],
+  "role_policy": {
+    "beginner": "can view domains and use approved workflow types",
+    "intermediate": "can use approved workflows and ask Xiaobei for explanations",
+    "advanced": "can adjust draft schemes after a future gate",
+    "administrator": "can publish or retire workflow and scheme definitions after a future registry gate"
+  },
+  "boundary_policy": {
+    "contract_only": true,
+    "topbar_label_replacement_defined": true,
+    "visible_ui_apply_performed": false,
+    "frontend_modified": false,
+    "backend_modified": false,
+    "runtime_modified": false,
+    "provider_called": false,
+    "provider_context_injection": false,
+    "memory_read": false,
+    "memory_write": false,
+    "registry_written": false,
+    "database_connected": false,
+    "database_written": false,
+    "route_created": false,
+    "endpoint_created": false,
+    "new_click_handler_created": false
+  },
+  "schema_path": "docs/foundation/workbench_primary_teaching_workflow_nav_schema_0980C.json",
+  "sample_path": "outputs/workbench_primary_teaching_workflow_nav_0980C/primary_teaching_workflow_nav_registry_sample_0980C.json",
+  "next_stage": "0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY",
+  "next_stage_requires_explicit_decision": true
+}

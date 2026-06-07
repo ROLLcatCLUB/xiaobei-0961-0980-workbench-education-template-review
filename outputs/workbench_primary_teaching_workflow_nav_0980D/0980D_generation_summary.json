@@ -1,0 +1,10 @@
+{
+  "stage_id": "0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY",
+  "external_report_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY_20260607_114618",
+  "zip_path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY_20260607_114618\\workbench_primary_teaching_workflow_nav_readonly_preview_apply_0980D_review_package.zip",
+  "final_status": "READONLY_PREVIEW_APPLY_PASS",
+  "readonly_preview_apply_performed": true,
+  "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_workbench_primary_teaching_workflow_nav_readonly_preview_apply_0980D.py",
+  "next_stage": "0980E_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_BROWSER_SMOKE_AND_SEAL",
+  "next_stage_requires_explicit_decision": true
+}

@@ -1,0 +1,56 @@
+{
+  "created": {
+    "0978A": {
+      "title": "TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_OR_PRODUCT_REVIEW_GATE",
+      "slug": "template_preference_workbench_visible_ui_browser_smoke_or_product_review_gate_0978A",
+      "status": "GATE_PASS",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0978A_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_OR_PRODUCT_REVIEW_GATE_20260607_100213",
+      "zip_entry_count": 10,
+      "zip_sha256": "2ea1d1c246644c8b4bdd83d39431c6521c23c7ec5426e5cd97d6bcdc0200d4bf"
+    },
+    "0978B": {
+      "title": "TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_READONLY_APPLY",
+      "slug": "template_preference_workbench_visible_ui_browser_smoke_readonly_apply_0978B",
+      "status": "PASS_WITH_VISIBILITY_CAVEAT",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0978B_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_READONLY_APPLY_20260607_100213",
+      "zip_entry_count": 10,
+      "zip_sha256": "a8c85a4e9a11bda420172b3458f1c39bf28a57aff2a70eff12942ef3500a4f19"
+    },
+    "0978C": {
+      "title": "TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_RESULT",
+      "slug": "template_preference_workbench_visible_ui_browser_smoke_result_0978C",
+      "status": "PASS_WITH_FIRST_VIEWPORT_CAVEAT",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0978C_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_RESULT_20260607_100213",
+      "zip_entry_count": 11,
+      "zip_sha256": "9175bd561231075bda4f940edd3a940ff3f5b7c9366b93811d61ccc54a94809a"
+    },
+    "0978D": {
+      "title": "TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PRODUCT_REVIEW_GATE",
+      "slug": "template_preference_workbench_visible_ui_product_review_gate_0978D",
+      "status": "HOLD_FOR_PLACEMENT_REPAIR",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0978D_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PRODUCT_REVIEW_GATE_20260607_100213",
+      "zip_entry_count": 12,
+      "zip_sha256": "363d6ffd1834e8da522fbabab23cc3dd29fe46680f658f33943c7da50dd4e624"
+    },
+    "0978E": {
+      "title": "TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_ROLLBACK_OR_REPAIR_DECISION",
+      "slug": "template_preference_workbench_visible_ui_rollback_or_repair_decision_0978E",
+      "status": "REPAIR_RECOMMENDED",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0978E_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_ROLLBACK_OR_REPAIR_DECISION_20260607_100213",
+      "zip_entry_count": 13,
+      "zip_sha256": "336420f65fbf6363f65c61984064ef4a45c6889a796c26d0803abc4b341b148d"
+    },
+    "0978F": {
+      "title": "TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_V0_SEAL",
+      "slug": "template_preference_workbench_visible_ui_browser_smoke_v0_seal_0978F",
+      "status": "SEALED_WITH_PRODUCT_CAVEAT",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0978F_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_BROWSER_SMOKE_V0_SEAL_20260607_100213",
+      "zip_entry_count": 14,
+      "zip_sha256": "7a4549174b954d1717530d8aa5ff5686cbc0927bb4a79883c4db72ebddf10c99"
+    }
+  },
+  "screenshot_sha256": "667e4d3ab415a1e4a930e630dd7eac068f38962e11cc363c58fb258c02fdbb78",
+  "browser_smoke_caveat": "screenshot_captured_but_template_preference_panel_not_visible_in_first_viewport",
+  "next_stage": "0979A_TEMPLATE_PREFERENCE_WORKBENCH_VISIBLE_UI_PLACEMENT_REPAIR_SCOPE_CONTRACT",
+  "next_stage_requires_explicit_decision": true
+}

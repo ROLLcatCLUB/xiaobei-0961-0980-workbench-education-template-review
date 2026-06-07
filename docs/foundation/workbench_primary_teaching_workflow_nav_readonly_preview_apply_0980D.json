@@ -1,0 +1,82 @@
+{
+  "stage_id": "0980D_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_READONLY_PREVIEW_APPLY",
+  "stage_code": "0980D",
+  "line": "workbench_information_architecture",
+  "created_at": "2026-06-07T11:46:18+08:00",
+  "final_status": "READONLY_PREVIEW_APPLY_PASS",
+  "scope": "visible_readonly_preview_apply_no_backend_no_registry_no_provider",
+  "source_stage": "0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT",
+  "source_status": "CONTRACT_PASS",
+  "apply_summary": {
+    "topbar_primary_nav_replaced": true,
+    "old_primary_label_removed": "任务列表",
+    "topbar_marker": "data-primary-teaching-workflow-nav=\"0980D\"",
+    "context_render_slot_marker": "data-context-render-slot=\"0980D\"",
+    "active_domain_id": "lesson_design",
+    "active_domain_label": "课堂设计",
+    "active_task_type_label": "新课设计"
+  },
+  "registered_visible_domains": [
+    {
+      "domain_id": "teaching_planning",
+      "label": "教学规划",
+      "dropdown_preview": "学期规划 / 单元规划 / 周课时安排 / 学校活动衔接 / 资源准备清单"
+    },
+    {
+      "domain_id": "lesson_design",
+      "label": "课堂设计",
+      "dropdown_preview": "新课设计 / 复习课设计 / 活动课设计 / 公开课设计 / 作业任务单设计"
+    },
+    {
+      "domain_id": "classroom_implementation",
+      "label": "课堂实施",
+      "dropdown_preview": "课堂流程 / 课堂观察记录 / 学生作品采集 / 课堂即时调整 / 临时备注"
+    },
+    {
+      "domain_id": "evaluation_reflection",
+      "label": "评价复盘",
+      "dropdown_preview": "作品作业评价 / 学情分析 / 学生反馈建议 / 后续课堂调整 / 课堂采集复盘"
+    },
+    {
+      "domain_id": "scheme_resource",
+      "label": "方案资源",
+      "dropdown_preview": "预设方案库 / 字段方案库 / 教材素材库 / 校本方案 / 我的收藏"
+    }
+  ],
+  "context_render_strip_preview": {
+    "selected_domain": "课堂设计",
+    "selected_task_type": "新课设计",
+    "secondary_steps": [
+      "业务选择",
+      "新课设计",
+      "模板方案",
+      "字段补充",
+      "候选修改",
+      "成果预览"
+    ],
+    "next_action_hint": "确认模板字段"
+  },
+  "modified_files": [
+    "frontend/workbench/index.html",
+    "frontend/workbench/workbench_focus_workspace_v1.js"
+  ],
+  "screenshot_path": "outputs/workbench_primary_teaching_workflow_nav_0980D/browser_smoke_0980D_topbar_workflow_nav.png",
+  "readonly_preview_apply_performed": true,
+  "visible_ui_apply_performed": true,
+  "frontend_modified": true,
+  "backend_modified": false,
+  "runtime_modified": false,
+  "provider_called": false,
+  "provider_context_injection": false,
+  "memory_read": false,
+  "memory_write": false,
+  "registry_written": false,
+  "database_connected": false,
+  "database_written": false,
+  "route_created": false,
+  "endpoint_created": false,
+  "new_click_handler_created": false,
+  "candidate_actions_made_executable": false,
+  "next_stage": "0980E_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_BROWSER_SMOKE_AND_SEAL",
+  "next_stage_requires_explicit_decision": true
+}

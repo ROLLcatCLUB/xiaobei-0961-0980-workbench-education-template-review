@@ -1,0 +1,126 @@
+{
+  "candidate_id": "teaching_work_plan_template_candidate_0980L",
+  "skill_id": "document_to_template_candidate",
+  "candidate_status": "draft_template_candidate",
+  "teacher_review_status": "pending_review",
+  "template_type": "teaching_work_plan",
+  "template_label": "教学工作计划",
+  "source_summary": "An anonymized teacher-owned teaching work plan document profile with plan sections and two tables.",
+  "evidence_refs": [
+    "samples/document_to_template_0980L/anonymized_teaching_work_plan_document_profile_0980L.json",
+    "docs/foundation/teaching_planning_template_state_machine_contract_0980K.json"
+  ],
+  "field_schema_candidate": [
+    {
+      "field_key": "school_year",
+      "label": "学年",
+      "required": true,
+      "source_hint": "title_pattern"
+    },
+    {
+      "field_key": "semester",
+      "label": "学期",
+      "required": true,
+      "source_hint": "title_pattern"
+    },
+    {
+      "field_key": "grade_subject",
+      "label": "年级学科",
+      "required": true,
+      "source_hint": "title_pattern"
+    },
+    {
+      "field_key": "teaching_philosophy",
+      "label": "教学理念",
+      "required": true,
+      "source_hint": "section_heading"
+    },
+    {
+      "field_key": "knowledge_and_skills_goal",
+      "label": "知识与技能目标",
+      "required": true,
+      "source_hint": "subsection"
+    },
+    {
+      "field_key": "process_and_method_goal",
+      "label": "过程与方法目标",
+      "required": true,
+      "source_hint": "subsection"
+    },
+    {
+      "field_key": "emotion_attitude_value_goal",
+      "label": "情感态度与价值观目标",
+      "required": true,
+      "source_hint": "subsection"
+    },
+    {
+      "field_key": "teaching_key_points",
+      "label": "教学重点",
+      "required": true,
+      "source_hint": "section_heading"
+    },
+    {
+      "field_key": "teaching_difficult_points",
+      "label": "教学难点",
+      "required": true,
+      "source_hint": "section_heading"
+    },
+    {
+      "field_key": "student_learning_analysis",
+      "label": "学情分析",
+      "required": true,
+      "source_hint": "section_heading"
+    },
+    {
+      "field_key": "teaching_measures",
+      "label": "教学措施",
+      "required": true,
+      "source_hint": "section_heading"
+    },
+    {
+      "field_key": "unit_content_table",
+      "label": "教学内容总表",
+      "required": true,
+      "source_hint": "table_headers: 单元/主题/主要内容"
+    },
+    {
+      "field_key": "semester_schedule_table",
+      "label": "教学进度表",
+      "required": true,
+      "source_hint": "table_headers: 周次/日期/单元/教学内容/课时/备注"
+    },
+    {
+      "field_key": "calendar_constraints",
+      "label": "节假日与活动周",
+      "required": false,
+      "source_hint": "schedule_table_remarks"
+    }
+  ],
+  "output_sections": [
+    "教学工作计划",
+    "课务日程表",
+    "单元课时分配",
+    "校历与活动周"
+  ],
+  "out_of_scope_sections": [
+    {
+      "section_key": "single_lesson_reference_after_schedule",
+      "label": "课时教学参考材料",
+      "suggested_route": "lesson_plan",
+      "reason": "This material belongs to classroom lesson design, not the teaching work plan template."
+    }
+  ],
+  "teacher_review_questions": [
+    "是否把该文档拆成一个主模板和两个子模板：教学工作计划、课务日程表、单元课时分配？",
+    "是否保留后半部分课时参考内容，并转入课堂设计模板候选？",
+    "教学目标三分法是否作为默认字段，还是允许学校自定义目标结构？"
+  ],
+  "write_allowed": false,
+  "requires_teacher_confirmation": true,
+  "registry_write_allowed": false,
+  "active_template_created": false,
+  "template_store_written": false,
+  "provider_called": false,
+  "provider_context_injection": false,
+  "memory_write": false
+}

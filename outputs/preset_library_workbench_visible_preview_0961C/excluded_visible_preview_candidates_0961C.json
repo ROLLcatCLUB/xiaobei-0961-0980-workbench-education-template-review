@@ -1,0 +1,88 @@
+{
+  "stage_id": "0961C_PRESET_LIBRARY_WORKBENCH_VISIBLE_PREVIEW_READONLY_MOUNT_PREVIEW",
+  "source_stage": "0960C_PRESET_LIBRARY_WORKBENCH_READONLY_BINDING_CANDIDATE_APPLY",
+  "excluded_count": 5,
+  "excluded": [
+    {
+      "source_preset_scheme_id": "synthetic_blocked_by_admin_missing_preset_v1",
+      "candidate_status": "excluded_no_visible_preview_candidate",
+      "blocked_reasons": [
+        "admin_missing"
+      ],
+      "readonly": true,
+      "visible_preview_candidate_created": false,
+      "route_created": false,
+      "import_created": false,
+      "index_html_modified": false,
+      "frontend_runtime_modified": false,
+      "provider_call_allowed": false,
+      "memory_write_allowed": false,
+      "registry_store_write_allowed": false
+    },
+    {
+      "source_preset_scheme_id": "synthetic_blocked_by_conflict_preset_v1",
+      "candidate_status": "excluded_no_visible_preview_candidate",
+      "blocked_reasons": [
+        "conflict"
+      ],
+      "readonly": true,
+      "visible_preview_candidate_created": false,
+      "route_created": false,
+      "import_created": false,
+      "index_html_modified": false,
+      "frontend_runtime_modified": false,
+      "provider_call_allowed": false,
+      "memory_write_allowed": false,
+      "registry_store_write_allowed": false
+    },
+    {
+      "source_preset_scheme_id": "synthetic_blocked_by_missing_rollback_preset_v1",
+      "candidate_status": "excluded_no_visible_preview_candidate",
+      "blocked_reasons": [
+        "missing_rollback"
+      ],
+      "readonly": true,
+      "visible_preview_candidate_created": false,
+      "route_created": false,
+      "import_created": false,
+      "index_html_modified": false,
+      "frontend_runtime_modified": false,
+      "provider_call_allowed": false,
+      "memory_write_allowed": false,
+      "registry_store_write_allowed": false
+    },
+    {
+      "source_preset_scheme_id": "synthetic_blocked_by_memory_boundary_preset_v1",
+      "candidate_status": "excluded_no_visible_preview_candidate",
+      "blocked_reasons": [
+        "memory_boundary"
+      ],
+      "readonly": true,
+      "visible_preview_candidate_created": false,
+      "route_created": false,
+      "import_created": false,
+      "index_html_modified": false,
+      "frontend_runtime_modified": false,
+      "provider_call_allowed": false,
+      "memory_write_allowed": false,
+      "registry_store_write_allowed": false
+    },
+    {
+      "source_preset_scheme_id": "synthetic_blocked_by_provider_boundary_preset_v1",
+      "candidate_status": "excluded_no_visible_preview_candidate",
+      "blocked_reasons": [
+        "provider_boundary"
+      ],
+      "readonly": true,
+      "visible_preview_candidate_created": false,
+      "route_created": false,
+      "import_created": false,
+      "index_html_modified": false,
+      "frontend_runtime_modified": false,
+      "provider_call_allowed": false,
+      "memory_write_allowed": false,
+      "registry_store_write_allowed": false
+    }
+  ],
+  "final_status": "PASS"
+}

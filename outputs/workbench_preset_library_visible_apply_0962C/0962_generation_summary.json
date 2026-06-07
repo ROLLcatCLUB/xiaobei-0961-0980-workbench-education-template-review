@@ -1,0 +1,40 @@
+{
+  "timestamp": "20260607_075122",
+  "created": {
+    "0962A": {
+      "slug": "workbench_preset_library_visible_readonly_apply_gate_0962A",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962A_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_GATE_20260607_075122",
+      "status": "PASS"
+    },
+    "0962B": {
+      "slug": "workbench_preset_library_target_surface_scan_0962B",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962B_WORKBENCH_PRESET_LIBRARY_TARGET_SURFACE_SCAN_20260607_075122",
+      "status": "PASS"
+    },
+    "0962C": {
+      "slug": "workbench_preset_library_visible_readonly_apply_contract_0962C",
+      "external": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962C_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_CONTRACT_20260607_075122",
+      "status": "CONTRACT_PASS"
+    }
+  },
+  "zip_infos": {
+    "0962A": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962A_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_GATE_20260607_075122\\workbench_preset_library_visible_readonly_apply_gate_0962A_review_package.zip",
+      "sha256": "70730fa332c446fd7a5596f94986dd5049025ccf03c32625cca5c03746767746",
+      "entry_count": 7,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962A_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_GATE_20260607_075122"
+    },
+    "0962B": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962B_WORKBENCH_PRESET_LIBRARY_TARGET_SURFACE_SCAN_20260607_075122\\workbench_preset_library_target_surface_scan_0962B_review_package.zip",
+      "sha256": "649344ace97c5ace57e1a91c46508eed18c1c484d45e01946fd3bebc2c382310",
+      "entry_count": 8,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962B_WORKBENCH_PRESET_LIBRARY_TARGET_SURFACE_SCAN_20260607_075122"
+    },
+    "0962C": {
+      "path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962C_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_CONTRACT_20260607_075122\\workbench_preset_library_visible_readonly_apply_contract_0962C_review_package.zip",
+      "sha256": "2a923991dabdd323a7f325995eb767ec0e3f5ede2ca8f52f962ed12c892c7c45",
+      "entry_count": 10,
+      "external_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0962C_WORKBENCH_PRESET_LIBRARY_VISIBLE_READONLY_APPLY_CONTRACT_20260607_075122"
+    }
+  }
+}

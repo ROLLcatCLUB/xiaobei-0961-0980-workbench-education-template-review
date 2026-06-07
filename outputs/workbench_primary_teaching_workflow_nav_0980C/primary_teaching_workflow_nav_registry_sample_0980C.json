@@ -1,0 +1,124 @@
+{
+  "sample_id": "primary_teaching_workflow_nav_registry_sample_0980C",
+  "sample_type": "readonly_nav_registry_preview",
+  "source_stage": "0980C_WORKBENCH_PRIMARY_TEACHING_WORKFLOW_NAV_CONTRACT",
+  "topbar_primary_domains": [
+    {
+      "domain_id": "teaching_planning",
+      "label": "教学规划",
+      "dropdown_preview": [
+        "学期规划",
+        "单元规划",
+        "周课时安排",
+        "学校活动衔接",
+        "资源准备清单"
+      ],
+      "context_strip_preview": {
+        "title": "当前：教学规划",
+        "secondary_menu": [
+          "进度安排",
+          "活动衔接",
+          "资源准备",
+          "确认计划"
+        ],
+        "next_action_hint": "选择规划类型后，小备提示需要补充学期、年级、课时总量和学校活动节点。"
+      }
+    },
+    {
+      "domain_id": "lesson_design",
+      "label": "课堂设计",
+      "dropdown_preview": [
+        "新课设计",
+        "复习课设计",
+        "活动课设计",
+        "公开课设计",
+        "作业/任务单设计"
+      ],
+      "context_strip_preview": {
+        "title": "当前：课堂设计",
+        "secondary_menu": [
+          "任务理解",
+          "选择模板",
+          "补充字段",
+          "生成候选",
+          "修改确认"
+        ],
+        "next_action_hint": "选择课型后，小备进入模板推荐和字段补全，而不是在顶部继续堆按钮。"
+      }
+    },
+    {
+      "domain_id": "classroom_implementation",
+      "label": "课堂实施",
+      "dropdown_preview": [
+        "课堂流程",
+        "课堂观察记录",
+        "学生作品采集",
+        "课堂即时调整",
+        "临时备注"
+      ],
+      "context_strip_preview": {
+        "title": "当前：课堂实施",
+        "secondary_menu": [
+          "流程执行",
+          "观察采集",
+          "即时调整",
+          "课后归档"
+        ],
+        "next_action_hint": "课堂实施只展示执行与采集状态，不自动写入评价或记忆。"
+      }
+    },
+    {
+      "domain_id": "evaluation_reflection",
+      "label": "评价复盘",
+      "dropdown_preview": [
+        "作品/作业评价",
+        "学情分析",
+        "学生反馈建议",
+        "后续课堂调整",
+        "课堂采集复盘"
+      ],
+      "context_strip_preview": {
+        "title": "当前：评价复盘",
+        "secondary_menu": [
+          "选择证据",
+          "生成评价候选",
+          "教师确认",
+          "后续调整"
+        ],
+        "next_action_hint": "评价复盘可以引用采集证据，但必须等待后续权限和数据边界 gate。"
+      }
+    },
+    {
+      "domain_id": "scheme_resource",
+      "label": "方案资源",
+      "dropdown_preview": [
+        "预设方案库",
+        "字段方案库",
+        "教材素材库",
+        "校本方案",
+        "我的收藏"
+      ],
+      "context_strip_preview": {
+        "title": "当前：方案资源",
+        "secondary_menu": [
+          "浏览",
+          "推荐",
+          "对比",
+          "申请调整"
+        ],
+        "next_action_hint": "方案资源是支撑能力，不直接替代课堂流程；修改和发布仍需权限 gate。"
+      }
+    }
+  ],
+  "placement_decision": {
+    "topbar": "only primary domains",
+    "dropdown": "task type selection",
+    "lower_context_strip": "secondary menu, progress, current teacher action",
+    "main_workspace": "full cards, fields, candidates, revisions, previews"
+  },
+  "readonly": true,
+  "ui_apply_performed": false,
+  "registry_write_performed": false,
+  "provider_called": false,
+  "memory_write": false
+}

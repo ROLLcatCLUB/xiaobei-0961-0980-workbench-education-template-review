@@ -1,0 +1,11 @@
+{
+  "stage_id": "0980A_WORKBENCH_TASK_LIST_AND_CONTEXT_RENDER_SLOT_SCOPE_CONTRACT",
+  "external_report_dir": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980A_WORKBENCH_TASK_LIST_AND_CONTEXT_RENDER_SLOT_SCOPE_CONTRACT_20260607_105654",
+  "zip_path": "D:\\Documents\\SmartEdu\\xiaobei-core-external-reports\\0980A_WORKBENCH_TASK_LIST_AND_CONTEXT_RENDER_SLOT_SCOPE_CONTRACT_20260607_105654\\workbench_task_list_and_context_render_slot_scope_contract_0980A_review_package.zip",
+  "zip_entry_count": 12,
+  "zip_sha256": "26bca47a035a5a0246ee2a5fb60d9452dd3ed885d83e8873fda6a0e55ad7ac30",
+  "validator": "D:\\Documents\\SmartEdu\\xiaobei-core\\scripts\\validate_workbench_task_list_and_context_render_slot_scope_contract_0980A.py",
+  "final_status": "CONTRACT_AND_MINIMAL_VISIBLE_APPLY_PASS",
+  "next_stage": "0980B_WORKBENCH_CONTEXT_RENDER_SLOT_VIEWMODEL_CONTRACT",
+  "next_stage_requires_explicit_decision": true
+}

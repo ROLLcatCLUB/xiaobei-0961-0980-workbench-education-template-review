@@ -1,0 +1,41 @@
+{
+  "scan_id": "0962B_WORKBENCH_TARGET_SURFACE_SCAN",
+  "scan_mode": "static_readonly_scan",
+  "primary_target": "frontend/workbench/index.html",
+  "secondary_targets": [
+    "frontend/index.html",
+    "frontend/xiaobei_workbench.html"
+  ],
+  "target_decision": "PRIMARY_TARGET_IS_FRONTEND_WORKBENCH_INDEX_HTML",
+  "primary_target_exists": true,
+  "primary_target_size_bytes": 45377,
+  "observed_anchors": {
+    "app_id_app": true,
+    "main_workbench": true,
+    "component_grid_id": true,
+    "component_card_pattern": true,
+    "stage_actions": true,
+    "data_open_actions": true,
+    "data_fill_actions": true,
+    "debug_only_pattern": true,
+    "workbench_dynamic_cards_script": true,
+    "official_field_cards_script": true,
+    "preview_sync_script": true,
+    "runtime_preview_bridge_script": true
+  },
+  "recommended_mount_anchor": {
+    "file": "frontend/workbench/index.html",
+    "anchor": "<div class=\"component-grid doc-scroll\" id=\"componentGrid\">",
+    "mount_strategy": "append_readonly_component_card_after_existing_packageCheck_or_before_extra_toggle",
+    "candidate_data_card": "presetLibraryReadonly",
+    "requires_route": false,
+    "requires_import": false,
+    "requires_backend_endpoint": false,
+    "requires_provider_call": false,
+    "requires_memory_write": false,
+    "requires_registry_store_write": false
+  },
+  "apply_now": false,
+  "ui_patch_created": false,
+  "final_status": "PASS"
+}

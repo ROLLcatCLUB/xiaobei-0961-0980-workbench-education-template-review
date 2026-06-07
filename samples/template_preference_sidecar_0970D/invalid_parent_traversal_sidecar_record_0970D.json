@@ -1,0 +1,8 @@
+{
+  "fixture_id": "invalid_parent_traversal_sidecar_record_0970D",
+  "target_path": "../secrets/template_preferences.json",
+  "template_domain": "lesson_prep",
+  "owner_scope": "teacher_private",
+  "expected_allowed": false,
+  "rejection_reason": "parent_traversal_forbidden"
+}

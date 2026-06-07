@@ -1,0 +1,8 @@
+{
+  "fixture_id": "invalid_absolute_path_sidecar_record_0970D",
+  "target_path": "D:/Documents/SmartEdu/xiaobei-core/platform_core/template_preference_store_sidecar/template_preferences.v0.synthetic.json",
+  "template_domain": "lesson_prep",
+  "owner_scope": "teacher_private",
+  "expected_allowed": false,
+  "rejection_reason": "absolute_path_forbidden"
+}

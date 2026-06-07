@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "workbench_context_render_slot_viewmodel_schema_0980B",
+  "title": "Workbench Context Render Slot ViewModel 0980B",
+  "type": "object",
+  "required": [
+    "slot_id",
+    "slot_type",
+    "source_stage",
+    "current_task",
+    "primary_task_list_ref",
+    "secondary_menu",
+    "progress",
+    "render_regions",
+    "permission_policy",
+    "interaction_policy",
+    "safety_flags"
+  ],
+  "properties": {
+    "slot_id": {
+      "type": "string"
+    },
+    "slot_type": {
+      "const": "context_render_slot_viewmodel"
+    },
+    "source_stage": {
+      "type": "string"
+    },
+    "current_task": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "task_label",
+        "task_state",
+        "teacher_visible_title",
+        "teacher_visible_summary"
+      ]
+    },
+    "primary_task_list_ref": {
+      "type": "object",
+      "required": [
+        "location",
+        "slot_marker",
+        "purpose"
+      ]
+    },
+    "secondary_menu": {
+      "type": "array"
+    },
+    "progress": {
+      "type": "object",
+      "required": [
+        "steps",
+        "current_step_id",
+        "next_step_label"
+      ]
+    },
+    "render_regions": {
+      "type": "array"
+    },
+    "permission_policy": {
+      "type": "object",
+      "required": [
+        "beginner",
+        "intermediate",
+        "advanced",
+        "administrator"
+      ]
+    },
+    "interaction_policy": {
+      "type": "object",
+      "required": [
+        "readonly",
+        "provider_allowed",
+        "memory_write_allowed",
+        "template_registry_write_allowed",
+        "requires_future_gate_for_actions"
+      ]
+    },
+    "safety_flags": {
+      "type": "object"
+    }
+  }
+}
